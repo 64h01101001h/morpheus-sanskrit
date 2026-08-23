@@ -1,201 +1,234 @@
-# SPEC.md — Dompa, Phase 1
+# Dompa — Functional Specification v0.2
 
-Read `CLAUDE.md` first. This file says what to build. That file says what you
-may not do while building it, and it wins.
+## 0. Thesis
 
-Phase 1 ships eight screens over one corpus (`data/one_day_vows.json`), for one
-vow (the one-day vow), for one practitioner (local, single-user, no account).
+Morality is primary. The vow is supreme among virtues not by devotional emphasis but by
+a technical claim about karmic mechanics: the vow is a *continuum*, not an event. It
+generates while you sleep. The app exists to make that continuum visible, legible, and
+livable.
 
----
+Two consequences run through every screen below.
 
-## The engine: the one-day loop
+**The record is of keeping, not of breaking.** If the continuum is the claim, then the
+overwhelming majority of what there is to record is that it held. An app that logs only
+failures is arguing the opposite of its own thesis. See `CLAUDE.md` rule 6.
 
-Everything else in this app is a view onto one state machine. Build this first;
-the screens are cheap once it is right.
-
-```
-        dawn(D)                    solar noon(D)                 dawn(D+1)
-   ────────┬──────────────────────────────┬──────────────────────────┬────────
-           │                              │                          │
-      NOT_TAKEN ──take──> HELD ──────────────────────────────────> EXPIRED
-           │                │                                        │
-           │                ├─ nyams (damaged) ──repair──> HELD      │
-           │                └─ btang (lost) ────────────> RELINQUISHED
-           │                                                         │
-           └<────────────────────── new day ────────────────────────┘
-```
-
-States: `NOT_TAKEN`, `HELD`, `RELINQUISHED`, `EXPIRED`.
-`EXPIRED` is not a failure state. A vow that runs to dawn intact expires exactly
-the same way as one that was lost at noon — the *day* ends either way. The UI
-must not style them differently. This is the loop's whole point: nothing
-accumulates, and tomorrow is not built on today.
-
-Boundaries:
-
-- **Dawn** — start and end. Defined as civil twilight begin at the
-  practitioner's coordinates. (Traditional test: light enough to see the lines
-  of one's palm. Civil twilight is the closest astronomical definition; it is an
-  approximation and the Settings screen says so.)
-- **Solar noon** — the boundary for branch 7 only. True solar noon at the
-  practitioner's coordinates. **Not clock noon.** See D3 in `CLAUDE.md`; if D3
-  resolves against solar noon, this is one function, `dayBoundaries()`, and
-  nothing else changes.
-
-Both boundaries are computed locally from coordinates and date. No network call.
-A practitioner without location set gets a screen that says the day cannot be
-computed, not a screen with a wrong time on it.
+**The ground floor is complete.** Someone who holds no vows, watching the ten deeds, is
+using the finished product, not a trial of it. See `CLAUDE.md` rule 7.
 
 ---
 
-## Screen 1 — Today
+## 1. Screens
 
-**Tier:** T0 shows the shape; T1 shows the branches and the actions.
+### 1.1 Onboarding — "What do you hold?"
 
-The home screen and the only one with a live clock. Shows: current state, the
-two boundaries with time remaining to each, and the eight branches as a standing
-list — present all day, not a checklist to be ticked off.
+A ladder walk, bottom to top. For each tier the user declares: *hold it / don't / want to
+learn about it*. Output is a `HeldVowProfile` that gates the entire content tree.
 
-There are no checkboxes. A branch is not a task and the day is not completed by
-doing eight things. Each branch row is a link into Screen 3 and, at T2, into
-Screen 4.
+**The first rung is "nothing yet, and that is a complete place to stand."** Choosing it
+opens the Ten Deeds Observatory as a finished app. No upsell, no locked previews, no
+progress indicator implying they are 10% of the way somewhere.
 
-At `NOT_TAKEN` the primary action is *Take the vow* (Screen 2). At `HELD` there
-is no primary action; the screen is a reference, and the absence of anything to
-press is the correct design.
+Attestation screens for `novice` and above, and for `secret`. Plain language:
+> These vows are traditionally explained only to those who have received them. This is not
+> a paywall — it reflects how the tradition transmits them. You'll still find an overview
+> and links to formal courses.
 
-Non-goals: progress bars, percentages, anything that visually fills.
+The `secret` attestation is affirmative and specific: the user states the lineage of
+empowerment received, and the date if known. On device only, never synced, withdrawable.
+See `CLAUDE.md` §The empowerment attestation for the full requirements, including the
+test that must fail if a debug bypass is compiled into release.
 
-## Screen 2 — Taking the vow
+Re-runnable at any time. Taking a new vow is a first-class event, not a settings change.
 
-**Tier:** T1.
+### 1.2 Ten Deeds Observatory — the ground floor
 
-The ceremony flow: motivation, the field of merit, the recitation, the
-determination of the period. Renders the text at the tier the viewer holds and
-says which tier holds the rest.
+Source: `data/ten_deeds.json`. Ungated, complete, and the entry point for most users.
 
-**Blocked on D4.** The *pratimokṣa* and Mahayana forms differ here more than
-anywhere else in the app — who may confer the vow, whether an image may stand in
-for a preceptor, and what the motivation is. Build the flow with the variant as
-a parameter; do not hard-code either form.
+- **The ten, in three groups** — three of body, four of speech, three of mind. Each deed
+  shown from both standpoints at once: the non-virtue to abandon and the virtue to
+  cultivate, side by side. Neither is the primary framing; the pairing *is* the teaching.
+- **Deed detail** — definition, illustration, the four branches unflattened, the four
+  results (ripened, experience congruent, action congruent, environmental), and the
+  positive counterpart with its own practice note.
+- **Observation.** Tap any deed to record `kept` / `strained` / `departed` / `unclear`.
+  The deeds of mind especially — nothing outward happens with coveting or ill will, which
+  is exactly why a person cannot see them in their own day without deliberately looking.
+- **The bridge.** Each deed carries an `under_vow` note saying what changes when the same
+  abstention is held under vow. Rendered as a quiet aside, never a prompt.
 
-The screen does not verify anything. It does not ask whether a preceptor was
-present. It records that the practitioner took the vow because they said so.
+Non-goals here: any indication that this tier is preliminary.
 
-## Screen 3 — Branch detail
+### 1.3 One-Day Vow loop — the app's engine
 
-**Tier:** T0 name; T1 restraint text; T2 four factors and exceptions; T3 sources
-and the four-school panel.
+This is the recurring feature. Someone holding nothing else can run this indefinitely,
+and it is the training ground for eventually taking something lifelong.
 
-One branch, in full, tier by tier:
+- **Dawn ceremony flow.** Refuge → motivation → the eight branches recited → confirmation.
+  Timestamped. Sets `expires_at` = next local dawn.
+- **Eight branches**: four root (killing, stealing, all sexual activity, false claim of
+  attainment), three subsidiary (intoxicants; song/dance/ornament/perfume; high or
+  luxurious seats), one fasting branch (no solid food after midday).
+- **Live day view.** Hours remaining. Midday marker for the fasting branch. Each branch
+  tappable to its full record, and each branch observable at any point in the day.
+- **Dusk review.** Non-judgmental. "How did each branch go?" Defaults to nothing selected;
+  never pre-fills an answer. Feeds the karma engine.
+- **Calendar multipliers.** Full moon, new moon, eclipse days surfaced automatically with
+  the textual basis for the multiplier stated, not just asserted.
+- Notifications: dawn offer, midday fasting marker, dusk review. Each independently
+  disableable, and none of them says anything evaluative.
 
-- restraint text (what is given up, stated positively)
-- the four factors, unflattened — `intention` shows its three parts
-- exceptions, each with its `status` (`standard` / `requires_commentary_check`)
-- variant notes (pratimokṣa vs. Mahayana; lifetime lay vow where it contrasts)
-- sources panel: HGM reference, folio, Tibetan excerpt — **and its `alignment`**.
-  A record at `unverified` says so on this screen, in plain words. It does not
-  look identical to a verified one.
-- four-school panel where the point is differentiated (`CLAUDE.md` §1.4)
+**Midday is true solar noon at the user's coordinates, not clock noon.** The two differ by
+up to about an hour under daylight saving plus longitude offset within a zone, and the
+error runs one way: clock noon in the western part of a zone in summer is late, so a
+practitioner eats past the boundary believing they are inside it. One function,
+`dayBoundaries()`, owns both this and dawn. Dawn is civil twilight begin — an astronomical
+approximation of the traditional test, and the Settings screen says so rather than
+implying precision the calculation does not have.
 
-Where a `review_flag` sits on a field, the field renders with the flag's
-question attached. A flagged value is shown *with its uncertainty*, never
-silently.
+### 1.4 Vow Browser
 
-## Screen 4 — Downfall Analyzer
+Every vow in the corpus as a record. Filterable by tier, by set, by "vows I hold."
+Search across Tibetan, ACIP, English, and Sanskrit.
 
-**Tier:** T2.
+Record layout:
+- Name (Tibetan / ACIP / pronunciation / English per HGM)
+- Root text line + folio, with commentary excerpt
+- **Definition** (mtshan nyid) and **illustration** (mtshan gzhi)
+- Exceptions and qualifying conditions
+- What constitutes a complete transgression
+- Four-school ontology
+- Related vows across tiers, and related deeds in the ten
+- **Alignment.** A record at `unverified` says so, in plain words, on this screen. It must
+  not look identical to one checked against HGM.
+- Where a `review_flag` sits on a field, the field renders with the flag's question
+  attached. A flagged value is shown with its uncertainty, never silently.
 
-The screen that turns a corpus into a life, and the one that `CLAUDE.md` §1.5
-governs absolutely.
+### 1.5 Four-School Ontology screens
 
-The practitioner brings something that happened. The Analyzer walks the four
-factors as a debate (§3 of `CLAUDE.md` — this is the Rigs Lam FSM):
+Required on every tier. What *is* a vow?
 
-1. **Basis** — was the object one this branch concerns?
-2. **Intention** — recognition, motivation, affliction, each asked separately.
-3. **Action** — did the act occur, by any of the ways this branch counts?
-4. **Completion** — did the culmination this branch specifies occur?
+- **Vaibhāṣika** — non-revealing form (avijñapti-rūpa): actual subtle matter, a real
+  physical continuum initiated at the ceremony.
+- **Sautrāntika** — no such substance; a seed planted in the mental continuum by the
+  intention to abstain.
+- **Cittamātra** — that seed, held in the foundation consciousness; the objects abstained
+  from are one nature with the mind perceiving them.
+- **Prāsaṅgika** — a mere absence, a non-affirming negative: the ongoing not-doing,
+  imputed on a continuum. Weakest ontology, strongest ethics — precisely because it is
+  empty, it can be taken, lost, and restored.
 
-At each step: *accepted* / *the factor is not established* / *it does not follow*.
-Any step may be answered **unclear**, and unclear is a first-class answer that
-propagates — it does not default to either side.
+Note that the ten deeds do **not** carry a four-school panel. The schools differ on the
+nature of a vow, not on the enumeration of the deeds. Adding one there would imply a
+divergence the sources do not draw.
 
-Output is a card: factors present, factors absent, factors unclear, and the
-distinction between *nyams pa* and *btang ba* as it applies to this branch. Then
-it stops. There is no verdict line, no summary sentence that resolves it, no
-colour that means bad. `whatThisSettles` is a field the practitioner may write in
-and the app never populates.
+### 1.6 Downfall Analyzer
 
-If all four come back present, the card says all four came back present. It does
-not say what that means. The practitioner knows what it means, or has a teacher.
+A situation goes in. Returns:
+1. Which of *your held* vows are in play
+2. Whether an exception clause applies
+3. Which of the four branches of the deed are present (basis, intention — recognition,
+   motivation, affliction — action, completion)
+4. **For bodhisattva and tantric vows only:** which of the four binding factors
+   (*kun nas dkris pa bzhi*) are present, and whether the window held
+5. Degree as the texts describe it: complete downfall / gross / minor / not a transgression
+6. The specific repair procedure, with timer where the texts specify one
+
+Decision-tree engine, deterministic, fully traceable — every node cites its source. The
+output is *always* framed as "the texts say," never "you have broken."
+
+Specific prohibitions, so nobody optimises them away later. No boolean named `isBroken`.
+No code path emitting a verdict. No red state, no badge, no notification. `unclear` is
+answerable at every step and propagates rather than defaulting. If all factors come back
+present, the card says all factors came back present, and stops. The user knows what that
+means, or has a teacher.
+
+The four binding factors must not appear on freedom-vow analyses at all — they are not the
+frame for that class of vow, and showing them would teach a category error.
 
 Nothing on this screen leaves the device.
 
-## Screen 5 — Day record
+### 1.7 Karma Engine
 
-**Tier:** T1.
+Source: `data/karma_engine.json`. Four frames, shared by every other screen:
 
-The current day's log: when it was taken, boundary times, anything the
-practitioner wrote, Analyzer cards they chose to keep. Editable until dawn.
+- **Four branches of a deed** — the analytic frame, used by the Analyzer and the ten deeds.
+- **Four binding factors** — with their scope limits stated, not implied.
+- **Four forces of purification** — a guided flow. The third force (restraint) is where
+  users overreach; the UI should make a short honest resolve the easy one to enter, not
+  the lifetime one.
+- **Weight factors and the multiplying field** — why the same act is not the same karma
+  twice. The field cuts both ways and both must be shown: the multiplier that makes a harm
+  heavy makes a kindness heavy.
 
-At dawn the day closes. It is not deleted and not scored.
+### 1.8 Continuum
 
-## Screen 6 — Continuum
+Observations over time. A sequence of days, not a streak — each day shows what was held and
+what was recorded, with no aggregate, no longest run, no percentage, no heat map. The word
+"streak" does not appear in this codebase.
 
-**Tier:** T1.
+What this screen is really drawing is the question the four schools disagree about: what
+persists from dawn to dawn, and whether it is one thing or a series. Do not let the visual
+design answer it.
 
-Days as a sequence. Not a streak — a sequence. Each day shows its state at
-expiry and nothing more; there is no aggregate, no longest run, no percentage,
-no calendar heat map. The word "streak" does not appear in this codebase.
+### 1.9 Vow Debate mode
 
-What the screen is actually drawing is the question in `CLAUDE.md` §1.4 — what
-persists from dawn to dawn, and whether that is one thing or a series. Do not
-let the visual design answer it. A row of discrete days is the honest rendering
-and it is also the one that presupposes least.
+Reuses the Rigs Lam FSM. Vows are ideal debate material: tight definitions, formalized
+exceptions, clean counter-illustration structure. The Analyzer is already a debate —
+thesis, reason, pervasion — so the state table is the reusable part, not a second engine.
 
-## Screen 7 — Sources
+### 1.10 Sources and the deviation register
 
-**Tier:** T3 for content; T0 for the register itself.
+Every root text, commentary, and folio the corpus cites. Plus the **deviation register**:
+every record with a `DEVIATION` marker, its justification and authority, listed openly.
 
-Every HGM reference the corpus cites, every folio, every Tibetan excerpt — and
-the **deviation register**: every record whose `alignment` is `deviation`, with
-its justification and authority, listed openly.
+The register also lists everything still `unverified`. That list is currently the whole
+corpus. It should shrink, and anyone should be able to see whether it is — which is why it
+is a screen and not a comment in a JSON file.
 
-The register also lists everything still `unverified`. That list is currently
-all eight branches. It should shrink. Anyone can see whether it is shrinking,
-which is the point of putting it on a screen instead of in a comment.
+### 1.11 Course Links
 
-Write access is T4 only.
-
-## Screen 8 — Settings and entitlement
-
-**Tier:** T0.
-
-Coordinates (for both boundaries — required, and the app says why), tier and how
-it was established, variant preference once D4 lands, and the corpus version
-with its validation status.
-
-Shows the ladder in full, including tiers the viewer does not hold: what they
-contain by category, never a sample of what they say (`CLAUDE.md` §1.1). The
-gate is explained as sequence, never as purchase.
+Table mapping tier → ACI course numbers → external URL. Locked tiers surface this
+prominently as the legitimate path forward. ACI 7 is The Bodhisattva Vows; the rest of the
+mapping is an open decision, not a guess.
 
 ---
 
-## Build order
+## 2. Data model
 
-1. `dayBoundaries()` + the state machine, with tests at latitude extremes and
-   across a DST transition. Everything depends on this and it is the only part
-   with a right answer that can be checked.
-2. Corpus loader + `tools/validate.mjs` in CI. Wylie → Unicode at build time.
-3. Entitlement guard (or the Rigs Lam import, per D2).
-4. Screens 1, 3, 8 — the readable app.
-5. Screen 2 — after D4.
-6. Screen 4 — after the guard, and after someone has read §1.5 out loud.
-7. Screens 5, 6, 7.
+See `data/vow.schema.json`. Core entities:
 
-## Out of scope for Phase 1
+- `Vow` — a single vow record
+- `Deed` — one of the ten, carrying both its non-virtuous and virtuous standpoint
+- `VowSet` — the enumerated set a vow belongs to (e.g. 18 bodhisattva roots)
+- `Tier` — a rung on the ladder
+- `HeldVowProfile` — what this user holds, with dates
+- `VowInstance` — a time-bound holding (one-day vows create one per day)
+- `Observation` — `kept` / `strained` / `departed` / `unclear`, against a vow or a deed
+- `Source` — root text + commentary + folio
+- `SchoolPosition` — one of four, attached to a Vow or Tier
+- `Frame` — a karma-engine frame (four branches, four binding factors, four forces, weights)
+- `Downfall` — factors, degree, repair
+- `ReviewEntry` — dusk review record
 
-Sync. Accounts. Notifications. Audio. Other vow classes. Any server that receives
-practitioner data. Translation of the corpus into languages other than those
-already in the records.
+Build-time gates, both of which must run in CI:
+
+- `node tools/validate.mjs` — schema and corpus invariants
+- `python3 tools/check_tibetan.py` — every Tibetan string round-trips to its ACIP field
+
+---
+
+## 3. Non-goals
+
+- No streaks, badges, or gamification of moral conduct. Explicitly out of scope.
+- No social feed. No sharing of held vows or observations.
+- No AI-generated doctrinal content at runtime. All content is authored and cited.
+- The app does not determine that a downfall occurred.
+- No aggregate score over observations, of any kind, under any name.
+
+## 4. Privacy
+
+Held vows are among the most sensitive data a person could store. Observations are more
+sensitive still. Default: on-device only. No analytics on vow content, deed content, or
+observations. The empowerment attestation never leaves the device under any setting. If
+sync ships, it is opt-in with an explicit explanation.

@@ -1,0 +1,505 @@
+{
+  "set_id": "karma_engine",
+  "set_name_english": "The Karma Engine — analytic frames shared across the corpus",
+  "gated": false,
+  "_authoring_note": "Reference frames, not vows. Every Tibetan string generated from its ACIP field by pyewts and verified to round-trip. Folios null pending corpus pass. Records ship alignment=unverified.",
+  "frames": [
+    {
+      "id": "four_branches_of_a_deed",
+      "names": {
+        "english": "the four branches of a deed",
+        "tibetan": "ཡན་ལག་བཞི",
+        "acip": "yan lag bzhi",
+        "pronunciation": "yenlak shi",
+        "sanskrit": null,
+        "hgm_locked": true,
+        "deviation": null
+      },
+      "purpose": "The analytic frame for any deed, virtuous or not. The Downfall Analyzer walks it; the ten-deeds screens teach it; the vow records all use it.",
+      "applies_to": [
+        "all deeds",
+        "all vow transgressions"
+      ],
+      "components": [
+        {
+          "index": 1,
+          "names": {
+            "english": "basis",
+            "tibetan": "གཞི",
+            "acip": "gzhi",
+            "pronunciation": "shi",
+            "sanskrit": "vastu",
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "The object the deed is done to or about."
+        },
+        {
+          "index": 2,
+          "names": {
+            "english": "intention",
+            "tibetan": "བསམ་པ",
+            "acip": "bsam pa",
+            "pronunciation": "sampa",
+            "sanskrit": "āśaya",
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Never a single thing. It decomposes into three, and the app must never flatten it.",
+          "components": [
+            {
+              "names": {
+                "english": "recognition",
+                "tibetan": "འདུ་ཤེས",
+                "acip": "'du shes",
+                "pronunciation": "du she",
+                "sanskrit": "saṃjñā",
+                "hgm_locked": true,
+                "deviation": null
+              },
+              "gloss": "Correctly identifying the basis as what it is. Mistaken identity breaks this branch, which is why it is asked separately."
+            },
+            {
+              "names": {
+                "english": "motivation",
+                "tibetan": "ཀུན་སློང",
+                "acip": "kun slong",
+                "pronunciation": "künlong",
+                "sanskrit": null,
+                "hgm_locked": true,
+                "deviation": null
+              },
+              "gloss": "The wish to do the thing."
+            },
+            {
+              "names": {
+                "english": "affliction",
+                "tibetan": "ཉོན་མོངས",
+                "acip": "nyon mongs",
+                "pronunciation": "nyönmong",
+                "sanskrit": "kleśa",
+                "hgm_locked": true,
+                "deviation": null
+              },
+              "gloss": "Which of the three poisons is driving it — attachment, anger, or ignorance."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "names": {
+            "english": "the act",
+            "tibetan": "སྦྱོར་བ",
+            "acip": "sbyor ba",
+            "pronunciation": "jorwa",
+            "sanskrit": "prayoga",
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "The doing, whether by oneself or through another."
+        },
+        {
+          "index": 4,
+          "names": {
+            "english": "completion",
+            "tibetan": "མཐར་ཐུག",
+            "acip": "mthar thug",
+            "pronunciation": "tartuk",
+            "sanskrit": "niṣṭhā",
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "The culmination the particular deed specifies. It differs deed by deed and is the branch most often assumed rather than checked."
+        }
+      ],
+      "note": "All four present is what the texts call a complete deed. That is a statement about the deed, not a verdict about a person, and the app renders it as the former only.",
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "gated": false,
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
+    },
+    {
+      "id": "four_binding_factors",
+      "names": {
+        "english": "the four binding factors",
+        "tibetan": "ཀུན་ནས་དཀྲིས་པ་བཞི",
+        "acip": "kun nas dkris pa bzhi",
+        "pronunciation": "künnay tripa shi",
+        "sanskrit": null,
+        "hgm_locked": true,
+        "deviation": null
+      },
+      "purpose": "What turns a transgression of a bodhisattva or tantric vow into a full root downfall rather than a lesser fault. These are the four Adam called 'the four chains'.",
+      "applies_to": [
+        "bodhisattva root vows",
+        "tantric root vows"
+      ],
+      "does_not_apply_to": [
+        {
+          "vow": "bodhisattva root 9 — holding a distorted, antagonistic outlook",
+          "reason": "an immediate root downfall; the four are not required"
+        },
+        {
+          "vow": "bodhisattva root 18 — giving up bodhichitta",
+          "reason": "an immediate root downfall; the four are not required"
+        },
+        {
+          "vow": "tantric root 5 — giving up bodhichitta",
+          "reason": "an immediate root downfall; the four are not required"
+        },
+        {
+          "vow": "the freedom vows (so sor thar pa), including the one-day vow",
+          "reason": "the four binding factors are not the frame for this class of vow at all. Do not surface them on freedom-vow screens."
+        }
+      ],
+      "window": "The four must be present and maintained from immediately after the motivation to transgress arises, through to immediately after the act is completed. A factor that lapses inside that window means the four are not complete.",
+      "components": [
+        {
+          "index": 1,
+          "names": {
+            "english": "not seeing it as a fault",
+            "tibetan": "ཉེས་དམིགས་སུ་མི་ལྟ་བ",
+            "acip": "nyes dmigs su mi lta ba",
+            "pronunciation": "nyemik su mi tawa",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Not regarding the act as harmful — seeing advantage in it, and undertaking it without regret."
+        },
+        {
+          "index": 2,
+          "names": {
+            "english": "no wish to desist",
+            "tibetan": "སྤོང་བར་མི་འདོད་པ",
+            "acip": "spong bar mi 'dod pa",
+            "pronunciation": "pongwar mi döpa",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "No intention to refrain now or in future from doing it again."
+        },
+        {
+          "index": 3,
+          "names": {
+            "english": "delight in it",
+            "tibetan": "དགའ་ཞིང་མངོན་པར་དགའ་བ",
+            "acip": "dga' zhing mngon par dga' ba",
+            "pronunciation": "gawa shing ngönpar gawa",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Taking pleasure in the act and undertaking it with joy."
+        },
+        {
+          "index": 4,
+          "names": {
+            "english": "no self-respect or consideration",
+            "tibetan": "ངོ་ཚ་ཁྲེལ་ཡོད་མེད་པ",
+            "acip": "ngo tsha khrel yod med pa",
+            "pronunciation": "ngotsha trel yö mepa",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Neither moral self-dignity nor care for how the act reflects on others — and therefore no intention to repair the damage.",
+          "note": "Two distinct terms held together: ngo tsha (regard for oneself) and khrel yod (regard for others). Some presentations count them separately. Flagged."
+        }
+      ],
+      "note": "Read the four together and a pattern shows: each is an absence, and each absence is of something that would have interrupted. Regret would have interrupted. The intention to stop would have interrupted. This is why the Analyzer asks them one at a time — the practitioner is being asked to find the interruption, not to reach a total.",
+      "sources": [
+        {
+          "work": "Chapter on Ethics of the Bodhisattva Levels",
+          "acip": "byang sa'i tshul khrims kyi le'u",
+          "author": "Asanga",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Highway of the Bodhisattvas",
+          "acip": "byang chub gzhung lam",
+          "author": "Tsongkhapa",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Fruit Cluster of Attainment",
+          "acip": "dngos grub kyi snye ma",
+          "author": "Tsongkhapa",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "gated": false,
+      "gating_note": "The four factors themselves are open. Their application to specific tantric root vows is gated behind the empowerment attestation.",
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-20",
+        "RF-21"
+      ]
+    },
+    {
+      "id": "four_forces",
+      "names": {
+        "english": "the four forces",
+        "tibetan": "སྟོབས་བཞི",
+        "acip": "stobs bzhi",
+        "pronunciation": "top shi",
+        "sanskrit": null,
+        "hgm_locked": true,
+        "deviation": null
+      },
+      "purpose": "The repair procedure. Referenced by every repair field in the vow corpus.",
+      "applies_to": [
+        "all classes of vow",
+        "the ten non-virtues"
+      ],
+      "components": [
+        {
+          "index": 1,
+          "names": {
+            "english": "the force of the foundation",
+            "tibetan": "རྟེན་གྱི་སྟོབས",
+            "acip": "rten gyi stobs",
+            "pronunciation": "ten gyi top",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Restoring the relationship the deed was done against — refuge, and bodhichitta."
+        },
+        {
+          "index": 2,
+          "names": {
+            "english": "the force of destroying",
+            "tibetan": "རྣམ་པར་སུན་འབྱིན་པའི་སྟོབས",
+            "acip": "rnam par sun 'byin pa'i stobs",
+            "pronunciation": "nampar sünjinpé top",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Sincere regret for what was done. Regret, not guilt: the texts want the deed seen clearly, not the person condemned."
+        },
+        {
+          "index": 3,
+          "names": {
+            "english": "the force of restraint",
+            "tibetan": "ཉེས་པ་ལས་སླར་ལྡོག་པའི་སྟོབས",
+            "acip": "nyes pa las slar ldog pa'i stobs",
+            "pronunciation": "nyepa lay lar dokpé top",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "The resolve not to repeat it, made honestly and for a period one can actually keep."
+        },
+        {
+          "index": 4,
+          "names": {
+            "english": "the force of the antidote",
+            "tibetan": "གཉེན་པོ་ཀུན་ཏུ་སྤྱོད་པའི་སྟོབས",
+            "acip": "gnyen po kun tu spyod pa'i stobs",
+            "pronunciation": "nyenpo küntu chöpé top",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Doing something that acts against it."
+        }
+      ],
+      "note": "The third force is where users lie to themselves and to the app. A resolve for a period one can keep is worth more than a resolve for life that will not hold. The UI should make the short honest resolve the easy one to enter.",
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "gated": false,
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
+    },
+    {
+      "id": "weight_factors",
+      "names": {
+        "english": "what makes a deed heavy or light",
+        "tibetan": "ལྕི་ཡང་གི་ཁྱད་པར",
+        "acip": "lci yang gi khyad par",
+        "pronunciation": "chi yang gi khyepar",
+        "sanskrit": null,
+        "hgm_locked": true,
+        "deviation": null
+      },
+      "purpose": "Why the same act is not the same karma twice. Feeds the dusk review and the calendar multipliers.",
+      "applies_to": [
+        "all deeds"
+      ],
+      "components": [
+        {
+          "index": 1,
+          "names": {
+            "english": "by nature",
+            "tibetan": "ངོ་བོ",
+            "acip": "ngo bo",
+            "pronunciation": "ngowo",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Some deeds are heavier than others simply as the deeds they are. Killing outweighs idle talk."
+        },
+        {
+          "index": 2,
+          "names": {
+            "english": "by intention",
+            "tibetan": "བསམ་པ",
+            "acip": "bsam pa",
+            "pronunciation": "sampa",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "The strength of the affliction and the clarity of the wish."
+        },
+        {
+          "index": 3,
+          "names": {
+            "english": "by the act",
+            "tibetan": "སྦྱོར་བ",
+            "acip": "sbyor ba",
+            "pronunciation": "jorwa",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "How it was carried out — with elaboration, with cruelty, over how long."
+        },
+        {
+          "index": 4,
+          "names": {
+            "english": "by the field",
+            "tibetan": "ཞིང",
+            "acip": "zhing",
+            "pronunciation": "shing",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Who it was done to or for. Certain objects multiply the result sharply: the Three Jewels, one's parents, one's teachers, the ordained community, the sick and the helpless.",
+          "note": "This is the multiplying field. It cuts both ways and the app must present both — the same multiplier that makes a harm heavy makes a kindness heavy."
+        },
+        {
+          "index": 5,
+          "names": {
+            "english": "by frequency",
+            "tibetan": "རྒྱུན",
+            "acip": "rgyun",
+            "pronunciation": "gyün",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Repetition. The small thing done daily is not small."
+        },
+        {
+          "index": 6,
+          "names": {
+            "english": "by the antidote",
+            "tibetan": "གཉེན་པོ",
+            "acip": "gnyen po",
+            "pronunciation": "nyenpo",
+            "sanskrit": null,
+            "hgm_locked": true,
+            "deviation": null
+          },
+          "gloss": "Whether anything was done against it afterwards, or nothing was."
+        }
+      ],
+      "note": "Enumeration and ordering of these six vary by source. Flagged.",
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "gated": false,
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-22"
+      ]
+    }
+  ],
+  "review_flags": [
+    {
+      "id": "RF-20",
+      "question": "Which root vows are exempt from the four binding factors? The seed data records bodhisattva roots 9 and 18, and tantric root 5. Confirm the list, and confirm whether any tantric root beyond the fifth is exempt.",
+      "applies_to": [
+        "four_binding_factors#does_not_apply_to"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "Bodhisattva roots 9 and 18 only, plus tantric root 5.",
+          "attributed_to": "secondary sources consulted during scaffolding; not a primary citation",
+          "note": "Recorded because it is what the seed asserts, not because it is verified."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-21",
+      "question": "Is the fourth binding factor one factor or two — ngo tsha (self-respect) and khrel yod (consideration for others) counted together or separately? If separately, does the count of four hold?",
+      "applies_to": [
+        "four_binding_factors#components"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-22",
+      "question": "Confirm the enumeration and ordering of the weight factors against the Lam Rim Chen Mo. Six are recorded here; other presentations give a different count.",
+      "applies_to": [
+        "weight_factors#components"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    }
+  ]
+}

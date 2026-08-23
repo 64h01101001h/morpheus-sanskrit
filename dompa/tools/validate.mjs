@@ -1,20 +1,27 @@
 #!/usr/bin/env node
 // dompa corpus validator — no dependencies, on purpose.
 //
-// The handoff package has to run in a fresh directory with nothing installed,
-// so this implements the slice of JSON Schema 2020-12 that vow.schema.json
-// actually uses rather than pulling in a validator. If you add a keyword to the
-// schema, add it here too — a silently-unsupported keyword validates everything.
+// The package has to run in a fresh checkout with nothing installed, so this
+// implements the slice of JSON Schema 2020-12 that data/vow.schema.json uses
+// rather than pulling in a validator. If you add a keyword to a schema, add it
+// here too — a silently-unsupported keyword validates everything.
 //
-//   node dompa/tools/validate.mjs [schema.json] [data.json]
+// Two layers:
+//   1. schema validation of vow-set documents against data/vow.schema.json
+//   2. corpus invariants the schema cannot express, including cross-file link
+//      resolution and the rules in CLAUDE.md that are structural rather than
+//      shape-level
+//
+//   node tools/validate.mjs
+//
+// Sibling gate, which this does NOT do: python3 tools/check_tibetan.py
 
-import { readFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { readFileSync, readdirSync } from 'node:fs'
+import { dirname, join, resolve, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const schemaPath = process.argv[2] ?? resolve(here, '../schema/vow.schema.json')
-const dataPath = process.argv[3] ?? resolve(here, '../data/one_day_vows.json')
+const dataDir = resolve(here, '../data')
 
 const SUPPORTED = new Set([
   '$schema', '$id', '$defs', '$ref', 'title', 'description',
@@ -26,10 +33,8 @@ const SUPPORTED = new Set([
 const typeOf = (v) =>
   v === null ? 'null' : Array.isArray(v) ? 'array'
   : Number.isInteger(v) ? 'integer' : typeof v === 'number' ? 'number' : typeof v
-
 const typeMatches = (v, t) =>
   t === 'number' ? (typeOf(v) === 'number' || typeOf(v) === 'integer') : typeOf(v) === t
-
 const deepEqual = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
 function resolveRef(ref, root) {
@@ -42,15 +47,13 @@ function resolveRef(ref, root) {
   return node
 }
 
-// Returns an array of error strings. Empty means valid.
 function validate(data, schema, root, path = '$') {
   if (schema === true) return []
   if (schema === false) return [`${path}: schema forbids any value`]
   const errs = []
 
-  for (const kw of Object.keys(schema)) {
-    if (!SUPPORTED.has(kw)) errs.push(`${path}: unsupported schema keyword "${kw}" — validator would ignore it`)
-  }
+  for (const kw of Object.keys(schema))
+    if (!SUPPORTED.has(kw)) errs.push(`${path}: unsupported schema keyword "${kw}"`)
 
   if (schema.$ref) errs.push(...validate(data, resolveRef(schema.$ref, root), root, path))
 
@@ -62,7 +65,7 @@ function validate(data, schema, root, path = '$') {
   if (schema.enum && !schema.enum.some((e) => deepEqual(e, data)))
     errs.push(`${path}: ${JSON.stringify(data)} not in enum ${JSON.stringify(schema.enum)}`)
   if ('const' in schema && !deepEqual(schema.const, data))
-    errs.push(`${path}: expected const ${JSON.stringify(schema.const)}, got ${JSON.stringify(data)}`)
+    errs.push(`${path}: expected ${JSON.stringify(schema.const)}, got ${JSON.stringify(data)}`)
 
   if (typeof data === 'string') {
     if (schema.minLength != null && data.length < schema.minLength)
@@ -104,55 +107,94 @@ function validate(data, schema, root, path = '$') {
     const branch = validate(data, schema.if, root, path).length === 0 ? schema.then : schema.else
     if (branch) errs.push(...validate(data, branch, root, path))
   }
-
   return errs
 }
 
-// --- corpus rules the schema cannot express -------------------------------
+// --- corpus invariants -----------------------------------------------------
 
-function corpusChecks(doc) {
-  const errs = []
-  const declared = new Set((doc.review_flags ?? []).map((f) => f.id))
-  const referenced = new Set()
-  const ids = new Set()
-  const ordinals = []
+const BINDING_FACTOR_TIERS = new Set(['bodhisattva', 'secret'])
+// CLAUDE.md rule 6: no aggregate over observations, under any name.
+const BANNED_IN_CONTENT = [/\bstreak\b/i, /\bisBroken\b/, /\bdays clean\b/i]
 
-  for (const r of doc.records ?? []) {
-    if (ids.has(r.id)) errs.push(`duplicate record id "${r.id}"`)
-    ids.add(r.id)
-    ordinals.push(r.ordinal)
-    for (const f of r.review_flags ?? []) {
-      referenced.add(f)
-      if (!declared.has(f)) errs.push(`${r.id}: references undeclared review flag ${f}`)
+function records(doc) {
+  return [...(doc.vows ?? []), ...(doc.deeds ?? []), ...(doc.frames ?? [])]
+}
+
+function corpusChecks(docs) {
+  const errors = [], warnings = []
+  const allIds = new Map()
+
+  for (const { name, doc } of docs) {
+    for (const r of records(doc)) {
+      if (allIds.has(r.id)) errors.push(`${name}: id "${r.id}" already defined in ${allIds.get(r.id)}`)
+      allIds.set(r.id, name)
     }
-    // CLAUDE.md 1.3 — Tibetan Unicode is generated, never stored.
-    if (r.name?.tib_unicode !== null) errs.push(`${r.id}: name.tib_unicode must be null (generated at build time)`)
-    // CLAUDE.md 1.2 — the HGM lock, restated as an assertion rather than a hope.
-    if (r.alignment === 'unverified' && !r.reconciliation_required)
-      errs.push(`${r.id}: unverified records must set reconciliation_required`)
-    if (r.alignment === 'deviation' && !r.deviation?.justification)
-      errs.push(`${r.id}: deviation without justification`)
   }
 
-  for (const f of doc.review_flags ?? [])
-    if (f.status === 'open' && !referenced.has(f.id))
-      errs.push(`${f.id} is open but no record carries it — a flag nobody sees is not a flag`)
+  for (const { name, doc } of docs) {
+    const declared = new Set((doc.review_flags ?? []).map((f) => f.id))
+    const referenced = new Set()
 
-  ordinals.sort((a, b) => a - b)
-  ordinals.forEach((o, i) => { if (o !== i + 1) errs.push(`ordinals must be contiguous from 1; found ${ordinals.join(',')}`) })
+    if (doc.gated === true && !doc.gate_kind)
+      errors.push(`${name}: set is gated but names no gate_kind — gating without a stated gate is rule 1 unenforced`)
 
-  if (doc.authored?.from_sources_in_hand === false) {
-    const bad = (doc.records ?? []).filter((r) => r.alignment !== 'unverified')
-    if (bad.length) errs.push(`from_sources_in_hand is false, so no record may claim alignment other than unverified: ${bad.map((r) => r.id).join(', ')}`)
+    for (const r of records(doc)) {
+      const at = `${name}:${r.id}`
+
+      for (const f of r.review_flags ?? []) {
+        referenced.add(f)
+        if (!declared.has(f)) errors.push(`${at}: references review flag ${f}, not declared in this file`)
+      }
+
+      if (r.alignment === 'unverified' && r.reconciliation_required !== true)
+        errors.push(`${at}: alignment is unverified but reconciliation_required is not true`)
+
+      const nameSets = [r.names, r.negative?.names, r.positive?.names].filter(Boolean)
+      for (const n of nameSets) {
+        if (n.acip && !n.tibetan)
+          errors.push(`${at}: has acip ${JSON.stringify(n.acip)} but no tibetan — run tools/check_tibetan.py --generate`)
+        if (n.hgm_locked === false && !n.deviation)
+          errors.push(`${at}: hgm_locked is false without a DEVIATION marker (rule 2)`)
+      }
+
+      // The category-error guard. The four binding factors frame bodhisattva and
+      // tantric root vows only; showing them elsewhere teaches something false.
+      if (r.binding_factors_apply === true && !BINDING_FACTOR_TIERS.has(r.tier))
+        errors.push(`${at}: binding_factors_apply is true on tier "${r.tier}" — the four binding factors are not the frame for this class of vow (CLAUDE.md)`)
+
+      for (const link of [...(r.deed_links ?? []), ...(r.vow_links ?? []), ...(r.related_vow_ids ?? [])])
+        if (!allIds.has(link))
+          warnings.push(`${at}: link "${link}" does not resolve — expected once that tier is authored`)
+    }
+
+    for (const f of doc.review_flags ?? [])
+      if (f.status === 'open' && !referenced.has(f.id))
+        errors.push(`${name}: ${f.id} is open but no record carries it — a flag nobody sees is not a flag`)
+
+    const text = JSON.stringify(doc)
+    for (const pattern of BANNED_IN_CONTENT)
+      if (pattern.test(text)) errors.push(`${name}: content matches banned pattern ${pattern} (CLAUDE.md rule 6)`)
   }
-  return errs
+
+  return { errors, warnings }
 }
 
 // --- run -------------------------------------------------------------------
 
-const schema = JSON.parse(readFileSync(schemaPath, 'utf8'))
-const data = JSON.parse(readFileSync(dataPath, 'utf8'))
-const errors = [...validate(data, schema, schema), ...corpusChecks(data)]
+const files = readdirSync(dataDir).filter((f) => f.endsWith('.json') && !f.endsWith('.schema.json')).sort()
+const docs = files.map((f) => ({ name: f, doc: JSON.parse(readFileSync(join(dataDir, f), 'utf8')) }))
+const vowSchema = JSON.parse(readFileSync(join(dataDir, 'vow.schema.json'), 'utf8'))
+
+const errors = []
+let schemaChecked = 0
+for (const { name, doc } of docs) {
+  if (!doc.vows) continue                                   // vow-set documents only
+  errors.push(...validate(doc, vowSchema, vowSchema, name))
+  schemaChecked++
+}
+
+const { errors: cErrors, warnings } = corpusChecks(docs)
+errors.push(...cErrors)
 
 if (errors.length) {
   console.error(`FAIL — ${errors.length} problem(s):`)
@@ -160,7 +202,16 @@ if (errors.length) {
   process.exit(1)
 }
 
-const open = (data.review_flags ?? []).filter((f) => f.status === 'open').length
-const unver = (data.records ?? []).filter((r) => r.alignment === 'unverified').length
-console.log(`OK — ${data.corpus_id} v${data.corpus_version}: ${data.records.length} records validate.`)
-console.log(`     ${unver} unverified against HGM (corpus capped at T2), ${open} review flag(s) open.`)
+const all = docs.flatMap(({ doc }) => records(doc))
+const unverified = all.filter((r) => r.alignment === 'unverified').length
+const openFlags = docs.flatMap(({ doc }) => doc.review_flags ?? []).filter((f) => f.status === 'open').length
+
+console.log(`OK — ${docs.length} corpus file(s), ${all.length} record(s); ${schemaChecked} schema-validated.`)
+console.log(`     ${unverified} unverified against HGM, ${openFlags} review flag(s) open.`)
+if (warnings.length) {
+  console.log(`     ${warnings.length} unresolved link(s) to tiers not yet authored:`)
+  const shown = warnings.slice(0, 6)
+  for (const w of shown) console.log('       ' + w)
+  if (warnings.length > shown.length) console.log(`       … and ${warnings.length - shown.length} more`)
+}
+console.log(`     Not checked here: Tibetan round-trip. Run python3 tools/check_tibetan.py`)

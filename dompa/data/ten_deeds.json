@@ -1,0 +1,951 @@
+{
+  "set_id": "ten_deeds",
+  "set_name_english": "The Ten Deeds — Non-virtuous and Virtuous",
+  "set_name_tibetan": "མི་དགེ་བ་བཅུ་དང་དགེ་བ་བཅུ",
+  "set_acip": "mi dge ba bcu dang dge ba bcu",
+  "count": 10,
+  "gated": false,
+  "_authoring_note": "Every Tibetan string in this file was generated from its ACIP field by pyewts and verified to round-trip back to the same ACIP. No Tibetan here was typed by hand. Re-run tools/check_tibetan.py after any edit. Folios are null pending corpus pass. Records ship alignment=unverified; see CLAUDE.md.",
+  "groups": [
+    {
+      "id": "body",
+      "english": "The three of body",
+      "acip": "lus kyi mi dge ba gsum",
+      "tibetan": "ལུས་ཀྱི་མི་དགེ་བ་གསུམ",
+      "deed_indices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "speech",
+      "english": "The four of speech",
+      "acip": "ngag gi mi dge ba bzhi",
+      "tibetan": "ངག་གི་མི་དགེ་བ་བཞི",
+      "deed_indices": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "mind",
+      "english": "The three of mind",
+      "acip": "yid kyi mi dge ba gsum",
+      "tibetan": "ཡིད་ཀྱི་མི་དགེ་བ་གསུམ",
+      "deed_indices": [
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "review_flags": [
+    {
+      "id": "RF-10",
+      "question": "Do the four results given for each deed — ripened, experience congruent with the cause, action congruent with the cause, and environmental — match the enumeration in the Lam Rim Chen Mo, deed by deed?",
+      "applies_to": [
+        "ten_deeds#results"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-11",
+      "question": "Two specific points: the enumeration of inappropriate partner, time, place, and manner under deed 3; and whether deed 7 completes at the speaking or requires a hearer's comprehension as deeds 4-6 do.",
+      "applies_to": [
+        "deed_03_sexual_misconduct#four_branches.basis",
+        "deed_07_idle_talk#four_branches.completion"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-12",
+      "question": "Orthography: the corpus writes the fourth deed 'brdzun du smra ba' following the one-day vow file. 'rdzun du smra ba' is also current. Which spelling ships?",
+      "applies_to": [
+        "deed_04_lying#names.acip",
+        "one_day_04_lying_attainments#names.acip"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "brdzun du smra ba",
+          "attributed_to": "the existing one-day vow corpus file",
+          "note": null
+        },
+        {
+          "reading": "rdzun du smra ba",
+          "attributed_to": null,
+          "note": "Both are attested; this is a house-style decision, not a doctrinal one."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": false
+    }
+  ],
+  "deeds": [
+    {
+      "index": 1,
+      "id": "deed_01_killing",
+      "gate": "body",
+      "negative": {
+        "names": {
+          "english": "killing",
+          "tibetan": "སྲོག་གཅོད་པ",
+          "acip": "srog gcod pa",
+          "pronunciation": "sok chöpa",
+          "sanskrit": "prāṇātipāta",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "To take the life of another living being, from a human down to an insect, knowing it to be a living being and wishing it to die.",
+        "illustration": "Swatting a mosquito in irritation.",
+        "four_branches": {
+          "basis": "A living being other than oneself.",
+          "intention": {
+            "recognition": "Recognizing that being as living, and as the being it in fact is.",
+            "motivation": "The wish that it die.",
+            "affliction": "Any of the three poisons driving the wish — anger, attachment, or ignorance."
+          },
+          "action": "The act of killing, by one's own hand, by instructing another, or by any instrument or arrangement.",
+          "completion": "The being dies, and dies before the one who acted."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "A short life, and much illness.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Food, drink, and medicine have little potency; the place itself is harsh."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "protecting life",
+          "tibetan": "སྲོག་སྐྱོབ་པ",
+          "acip": "srog skyob pa",
+          "pronunciation": "sok kyobpa",
+          "sanskrit": null,
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Deliberately abandoning killing, and beyond that actively protecting the lives of others.",
+        "illustration": "Carrying the insect outside instead.",
+        "practice": "The abandonment is the vow-bearing part; the protection is what makes it grow. Both are recordable in this app, and the second is the one people forget to notice.",
+        "results_note": "The reverse: long life and health, and an environment whose food and medicine carry their full power."
+      },
+      "under_vow": "Held without a vow, each act of restraint produces merit in its moment. Held under vow, restraint continues through sleep, distraction, and the hours you never think about it. This is the difference the app exists to make visible.",
+      "vow_links": [
+        "one_day_01_killing",
+        "lay_01_killing"
+      ],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "deed_02_stealing",
+      "gate": "body",
+      "negative": {
+        "names": {
+          "english": "stealing",
+          "tibetan": "མ་བྱིན་པར་ལེན་པ",
+          "acip": "ma byin par len pa",
+          "pronunciation": "ma jinpar lenpa",
+          "sanskrit": "adattādāna",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "To take what belongs to another and has not been given, by force, by stealth, or by deceit.",
+        "illustration": "Keeping change handed back in error.",
+        "four_branches": {
+          "basis": "An article belonging to another.",
+          "intention": {
+            "recognition": "Recognizing it as belonging to another and as not given.",
+            "motivation": "The wish to make it one's own.",
+            "affliction": "Any of the three poisons driving the wish."
+          },
+          "action": "Taking it — by force, stealth, or deception — oneself or through another.",
+          "completion": "The thought arises that it is now one's own."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "Poverty; what wealth one has is not under one's own control.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Crops sparse and small, fruit that spoils, drought and hail."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "giving",
+          "tibetan": "སྦྱིན་པ",
+          "acip": "sbyin pa",
+          "pronunciation": "jinpa",
+          "sanskrit": "dāna",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning taking what is not given, and beyond that giving what is one's own.",
+        "illustration": "Returning the change, and the separate act of giving something away.",
+        "practice": "Note that generosity and non-stealing are two different deeds. Only the second is the vow. Recording them separately keeps the distinction the texts insist on.",
+        "results_note": "Wealth that stays, and is one's own to use."
+      },
+      "under_vow": "The vow covers the abandonment, not the giving. A person can hold this vow perfectly and give nothing. Do not let the interface blur them.",
+      "vow_links": [
+        "one_day_02_stealing",
+        "lay_02_stealing"
+      ],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "deed_03_sexual_misconduct",
+      "gate": "body",
+      "negative": {
+        "names": {
+          "english": "sexual misconduct",
+          "tibetan": "ལོག་པར་གཡེམ་པ",
+          "acip": "log par g.yem pa",
+          "pronunciation": "lokpar yempa",
+          "sanskrit": "kāmamithyācāra",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Sexual activity with an inappropriate partner, or at an inappropriate time, place, or manner as the commentaries specify.",
+        "illustration": "Sexual activity with the partner of another.",
+        "four_branches": {
+          "basis": "An object the commentaries exclude — the enumeration of partner, time, place, and manner is a corpus item pending source pass.",
+          "intention": {
+            "recognition": "Recognizing the object as such.",
+            "motivation": "The wish to engage.",
+            "affliction": "Any of the three poisons driving the wish."
+          },
+          "action": "The physical approach and engagement.",
+          "completion": "The culmination the sources specify."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "An unfaithful partner; companions who are hostile.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Living amid filth, mud, and foul-smelling places."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "pure conduct",
+          "tibetan": "ཚངས་པར་སྤྱོད་པ",
+          "acip": "tshangs par spyod pa",
+          "pronunciation": "tsangpar chöpa",
+          "sanskrit": "brahmacarya",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning sexual misconduct; at the higher tiers, complete celibacy for the period held.",
+        "illustration": "Fidelity within the bounds the vow one holds actually draws.",
+        "practice": "This deed is where the tiers diverge most sharply and where users most often misapply a rule from a tier they do not hold. The app must always show which tier's version is in play.",
+        "results_note": "A partner who is faithful; harmonious companions."
+      },
+      "under_vow": "The one-day vow and the lay lifetime vow draw this line in different places — misconduct for one, all activity for the other. Same deed, two different restraints. Never render them on a shared scale.",
+      "vow_links": [
+        "one_day_03_sexual_activity",
+        "lay_03_sexual_misconduct",
+        "lay_celibate_pure_conduct"
+      ],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10",
+        "RF-11"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "deed_04_lying",
+      "gate": "speech",
+      "negative": {
+        "names": {
+          "english": "lying",
+          "tibetan": "བརྫུན་དུ་སྨྲ་བ",
+          "acip": "brdzun du smra ba",
+          "pronunciation": "dzün du mawa",
+          "sanskrit": "mṛṣāvāda",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "To convey to another what one holds to be untrue, intending that they believe it.",
+        "illustration": "Reporting a result one did not achieve.",
+        "four_branches": {
+          "basis": "A person able to understand what is conveyed, and a matter one holds to be other than one states it.",
+          "intention": {
+            "recognition": "Recognizing that what one conveys differs from how one holds the matter to be.",
+            "motivation": "The wish that the other believe it.",
+            "affliction": "Any of the three poisons driving the wish."
+          },
+          "action": "Conveying it — by speech, by gesture, or by a silence that answers.",
+          "completion": "The other person understands what was conveyed."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "Being much slandered, and deceived by others.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Work that does not prosper; no harmony among those one works with."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "speaking truth",
+          "tibetan": "བདེན་པར་སྨྲ་བ",
+          "acip": "bden par smra ba",
+          "pronunciation": "denpar mawa",
+          "sanskrit": null,
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning false speech, and speaking what accords with how one holds the matter to be.",
+        "illustration": "Correcting the record without being asked to.",
+        "practice": null,
+        "results_note": "Being believed; work that holds together."
+      },
+      "under_vow": "The heaviest form of this deed is the false claim to spiritual attainment, which is why it appears as a root branch of the one-day vow and not merely as one of the ten.",
+      "vow_links": [
+        "one_day_04_lying_attainments",
+        "lay_04_lying"
+      ],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10",
+        "RF-12"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "deed_05_divisive_speech",
+      "gate": "speech",
+      "negative": {
+        "names": {
+          "english": "divisive speech",
+          "tibetan": "ཕྲ་མ",
+          "acip": "phra ma",
+          "pronunciation": "trama",
+          "sanskrit": "paiśunya",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Speech intended to divide people who are in accord, or to keep divided those already estranged.",
+        "illustration": "Repeating a remark to the one it was about, knowing what it will do.",
+        "four_branches": {
+          "basis": "People who are in accord, or who are already divided.",
+          "intention": {
+            "recognition": "Recognizing their relation as it is.",
+            "motivation": "The wish that they be divided, or stay divided.",
+            "affliction": "Any of the three poisons driving the wish."
+          },
+          "action": "Speaking the divisive words — and note that they may be perfectly true.",
+          "completion": "The listener understands the divisive meaning."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "Friends who part; the company one keeps is poor.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Ground that is uneven and hard to cross."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "speech that reconciles",
+          "tibetan": "མཐུན་པར་སྨྲ་བ",
+          "acip": "mthun par smra ba",
+          "pronunciation": "tünpar mawa",
+          "sanskrit": null,
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning divisive speech, and beyond that speaking so as to bring the estranged back together.",
+        "illustration": "Not carrying the remark, and separately, saying the thing that repairs it.",
+        "practice": "The truth of the words is not the test. This is the deed users most often think they have not committed.",
+        "results_note": "Friendships that hold; company worth keeping."
+      },
+      "under_vow": null,
+      "vow_links": [],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "deed_06_harsh_speech",
+      "gate": "speech",
+      "negative": {
+        "names": {
+          "english": "harsh speech",
+          "tibetan": "ཚིག་རྩུབ",
+          "acip": "tshig rtsub",
+          "pronunciation": "tsik tsup",
+          "sanskrit": "pāruṣya",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Speech meant to wound the one who hears it.",
+        "illustration": "The accurate remark delivered to hurt.",
+        "four_branches": {
+          "basis": "A being capable of being hurt by what is said.",
+          "intention": {
+            "recognition": "Recognizing that being as the one addressed.",
+            "motivation": "The wish to wound.",
+            "affliction": "Any of the three poisons driving the wish."
+          },
+          "action": "Speaking the cutting words.",
+          "completion": "The person understands them."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "Hearing unpleasant things; one's own words taken as an offence.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Land full of stumps, thorns, and stones; salty and barren ground."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "gentle speech",
+          "tibetan": "སྙན་པར་སྨྲ་བ",
+          "acip": "snyan par smra ba",
+          "pronunciation": "nyenpar mawa",
+          "sanskrit": null,
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning harsh speech, and speaking in a way the hearer can receive.",
+        "illustration": "Saying the same true and difficult thing in a way that can be heard.",
+        "practice": "Gentle does not mean untrue or withheld. The fourth deed already covers untruth; this one is about the edge on it.",
+        "results_note": "Hearing what is pleasant; being received as one meant to be."
+      },
+      "under_vow": null,
+      "vow_links": [],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "deed_07_idle_talk",
+      "gate": "speech",
+      "negative": {
+        "names": {
+          "english": "idle talk",
+          "tibetan": "ངག་འཁྱལ",
+          "acip": "ngag 'khyal",
+          "pronunciation": "ngak khyal",
+          "sanskrit": "saṃbhinnapralāpa",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Speech with no purpose, spoken out of an afflicted state of mind.",
+        "illustration": "Talk that fills an hour and leaves nothing.",
+        "four_branches": {
+          "basis": "A subject without purpose.",
+          "intention": {
+            "recognition": "Recognizing it as what one intends to speak of.",
+            "motivation": "The wish to speak it.",
+            "affliction": "Any of the three poisons driving the wish."
+          },
+          "action": "Speaking.",
+          "completion": "The words are spoken. Note the distinction: unlike the three speech deeds above, no hearer need understand — completion is the speaking itself. Confirm against the commentary before shipping this claim."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "One's words carry no weight; no confidence in speaking.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Fruit trees that do not bear in season, or bear out of season, and give no shade."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "meaningful speech",
+          "tibetan": "དོན་དང་ལྡན་པར་སྨྲ་བ",
+          "acip": "don dang ldan par smra ba",
+          "pronunciation": "dön dang denpar mawa",
+          "sanskrit": null,
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning purposeless speech, and speaking to a purpose.",
+        "illustration": "The same hour, spent saying something.",
+        "practice": "The affliction is part of the definition. Ordinary warmth and kindness between people is not this deed, and an app that made users think it was would be doing harm.",
+        "results_note": "Words that are taken seriously."
+      },
+      "under_vow": null,
+      "vow_links": [],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10",
+        "RF-11"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "deed_08_coveting",
+      "gate": "mind",
+      "negative": {
+        "names": {
+          "english": "coveting",
+          "tibetan": "བརྣབ་སེམས",
+          "acip": "brnab sems",
+          "pronunciation": "napsem",
+          "sanskrit": "abhidhyā",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "To settle on the wish to make another's possessions or qualities one's own.",
+        "illustration": "Turning over how what belongs to another could come to you.",
+        "four_branches": {
+          "basis": "The wealth, possessions, or qualities of another.",
+          "intention": {
+            "recognition": "Recognizing them as belonging to another.",
+            "motivation": "The wish that they be one's own.",
+            "affliction": "Attachment, principally."
+          },
+          "action": "Dwelling on it and turning it over.",
+          "completion": "The wish is settled: one has decided one wants it for oneself."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "Wishes that go unfulfilled; a persistent discontent.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Every excellence in one's circumstances diminishing year on year."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "contentment",
+          "tibetan": "ཆོག་ཤེས",
+          "acip": "chog shes",
+          "pronunciation": "chok she",
+          "sanskrit": "saṃtuṣṭi",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning covetousness, and beyond that taking pleasure in what others have.",
+        "illustration": "Noticing the wish arise and not settling into it.",
+        "practice": "A deed of mind. Nothing outward happens, which is exactly why it is worth a record — this is the class of deed a person cannot see in their own day without deliberately looking.",
+        "results_note": "Getting what one wishes for; circumstances that improve."
+      },
+      "under_vow": "Deeds of mind are not restrained by the pratimoksha vows, which govern body and speech. They come under the bodhisattva vows. A user holding only freedom vows should be shown this clearly rather than left to infer it.",
+      "vow_links": [],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "deed_09_ill_will",
+      "gate": "mind",
+      "negative": {
+        "names": {
+          "english": "ill will",
+          "tibetan": "གནོད་སེམས",
+          "acip": "gnod sems",
+          "pronunciation": "nösem",
+          "sanskrit": "vyāpāda",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "To settle on the wish that harm come to another.",
+        "illustration": "Deciding, inwardly, that someone should suffer for what they did.",
+        "four_branches": {
+          "basis": "Another living being.",
+          "intention": {
+            "recognition": "Recognizing that being as the one intended.",
+            "motivation": "The wish that harm come to them.",
+            "affliction": "Anger, principally."
+          },
+          "action": "Dwelling on it and turning it over.",
+          "completion": "The wish is settled: one has decided on the harm."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "Living in fear; much harm coming from others.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Epidemics, contagion, and danger in the place itself."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "loving-kindness",
+          "tibetan": "བྱམས་པ",
+          "acip": "byams pa",
+          "pronunciation": "champa",
+          "sanskrit": "maitrī",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning ill will, and beyond that wishing others well.",
+        "illustration": "Noticing the wish for their harm and declining to settle into it.",
+        "practice": null,
+        "results_note": "Safety; help arriving from others."
+      },
+      "under_vow": "See deed 8 — a deed of mind, outside the freedom vows, inside the bodhisattva vows.",
+      "vow_links": [],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "deed_10_wrong_view",
+      "gate": "mind",
+      "negative": {
+        "names": {
+          "english": "wrong view",
+          "tibetan": "ལོག་ལྟ",
+          "acip": "log lta",
+          "pronunciation": "lokta",
+          "sanskrit": "mithyādṛṣṭi",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "To settle on the denial of something that exists — actions and their consequences, past and future lives, the Three Jewels.",
+        "illustration": "Concluding, and settling in the conclusion, that actions carry no consequence.",
+        "four_branches": {
+          "basis": "An existent fact of the kind named above.",
+          "intention": {
+            "recognition": "Recognizing the object one is denying.",
+            "motivation": "The wish to deny it.",
+            "affliction": "Ignorance, principally."
+          },
+          "action": "Deciding on the denial.",
+          "completion": "The denial is settled: one has concluded and holds to it."
+        },
+        "results": {
+          "ripened": "Rebirth in a lower state, the severity graded by the strength of the affliction and the weight factors. See the karma engine.",
+          "experience_congruent": "Being dull or deceitful; good qualities that are hard to develop.",
+          "action_congruent": "A strengthened tendency to do the same thing again, in this life and later ones.",
+          "environmental": "Resources that dwindle away; the principal source of good in a place vanishing."
+        }
+      },
+      "positive": {
+        "names": {
+          "english": "correct view",
+          "tibetan": "ཡང་དག་པའི་ལྟ་བ",
+          "acip": "yang dag pa'i lta ba",
+          "pronunciation": "yang dakpé tawa",
+          "sanskrit": "samyagdṛṣṭi",
+          "hgm_locked": true,
+          "deviation": null
+        },
+        "definition": "Abandoning wrong view, and holding what accords with how things are.",
+        "illustration": "Doubt held open rather than closed into a denial.",
+        "practice": "Doubt is not this deed. The deed is the settling. An app that made honest uncertainty feel like a downfall would be the worst possible failure of rule 5.",
+        "results_note": "The heaviest of the ten in the texts, and correspondingly the most fruitful to reverse."
+      },
+      "under_vow": "See deed 8 — a deed of mind, outside the freedom vows, inside the bodhisattva vows.",
+      "vow_links": [],
+      "sources": [
+        {
+          "work": "Great Book on the Steps to the Path",
+          "acip": "lam rim chen mo",
+          "author": "Tsongkhapa",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Treasure House of Higher Knowledge",
+          "acip": "chos mngon pa mdzod",
+          "author": "Vasubandhu",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
+      ],
+      "schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The four schools differ on the nature of a vow, not on the enumeration of the ten deeds or their branches. The differentiated panel belongs on the vow-ontology screens; carrying it here would imply a divergence the sources do not draw."
+      },
+      "entitlement": {
+        "tier": "open",
+        "gated": false
+      },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-10"
+      ]
+    }
+  ]
+}
