@@ -245,7 +245,8 @@ That is the difference between a setting and a punishment.
 
 Rule 15 — **never build a level, rank, or badge that maps to spiritual attainment.** §6.
 Rule 16 — **nothing zeroes; damage is repaired, never reset.** §3.
-Rule 17 — **no mechanic ever compares one person's conduct to another's.** §6.
+Rule 18 — **no mechanic ever compares one person's conduct to another's.** §6.
+(Rule 17 is the lattice rule, added later — it governs `data/axes.json`, not this document.)
 
 And an amendment to the non-goals in `SPEC.md`: gamification of *study, accumulation and
 attendance* is now in scope. Gamification of *moral conduct* remains out, and that line —

@@ -114,7 +114,16 @@ are native work in every stack anyway.
 16. **Nothing zeroes.** Damage is repaired, never reset — for vows, for chains, for any
    counter the app displays. This is what the texts describe, and it is also what stops a
    progress display from punishing the honest disclosure the record depends on.
-17. **No mechanic compares one person's conduct to another's.** Cooperative accumulation
+17. **The lattice never orders what the sources do not order.** `data/axes.json` marks every
+   strictness edge `sourced`, `inferred`, or `undetermined`, and `undetermined` is
+   first-class: where it appears the app shows both restraints side by side and presents
+   neither as overriding. An inferred edge must carry a review flag. A tidy lattice that
+   quietly picked a winner would be manufacturing a doctrinal ruling inside a data
+   structure, which is the most insidious form of breaking rule 3.
+   Related and repeatedly confused: **weight and scope are different orderings.** Taking
+   from the Jewels is graver by field and narrower in scope at the same time. The lattice
+   orders scope only; gravity lives in the weight factors.
+18. **No mechanic compares one person's conduct to another's.** Cooperative accumulation
    toward a shared target is traditional and fine. A leaderboard of who kept their vows is
    the one mechanic that is both strongly motivating and clearly harmful.
 
@@ -182,6 +191,7 @@ rendered as a prompt, a nag, or a locked preview.
 | `data/karma_engine.json` | Four branches of a deed; **four binding factors**; four forces; weight factors and the field | no | authored, 4 frames |
 | `data/vow_index.json` | **All 147 vows of the source booklet, verbatim** | no | complete, `matches_hgm`, sequence gated |
 | `data/hgm_source.json` | The source edition, its citation system, and what has been read | no | D5 resolved |
+| `data/axes.json` | **The restraint lattice** — which vows share an axis, and how they relate | no | 11 axes, 14 edges, 8 of them undetermined |
 | `data/courses.json` | ACI course number to tier mapping | no | ACI 7 confirmed; the rest are empty slots |
 | `data/vow.schema.json` | Record shape for vow-set documents | — | covers vow sets; ten-deeds and karma-engine schemas are a Phase 1 gap, structurally checked meanwhile |
 
@@ -270,15 +280,16 @@ Requirements on it:
 - Cognition Classifier → not needed here; do not import
 - ACIP transliteration + pronunciation rendering → import as-is
 
-### Build gates — all six, in CI
+### Build gates — all seven, in CI
 
 ```
-node tools/validate.mjs                                     # schema, corpus invariants, master sequence
+node tools/validate.mjs                                     # schema, corpus invariants, master sequence, lattice edges
 python3 tools/check_tibetan.py                              # Tibetan says what the ACIP says
 python3 tools/check_shaping.py --font <ship font> --stress  # the ship font can draw it
 python3 tools/build_search_index.py --selftest              # every script is findable
 node tools/rotation.mjs --selftest                          # the scheduler's guarantees hold
 node tools/plan_day.mjs --profile ordained --coverage       # every held vow is reached, on real data
+node tools/lattice.mjs --selftest                           # undetermined edges never subsume
 ```
 
 `plan_day.mjs` is also the app's core loop in miniature: index → held-vow profile → rotation
@@ -354,7 +365,7 @@ very specific small thing** to do in the next 24 to 48 hours.
 That the positive comes first is the source's own warrant for rule 6.
 
 `tools/rotation.mjs` decides which vows appear at which checkpoint; `tools/plan_day.mjs`
-runs it against the real corpus. Note the constraint it exposed: seven sections do not fit
+runs it against the real corpus; `tools/lattice.mjs` answers what actually binds. Note the constraint it exposed: seven sections do not fit
 in six checkpoints, so the four bodhisattva sections are grouped as one vow class — which is
 the correct model anyway, since the bodhisattva vows are taken once, not four times.
 
@@ -362,7 +373,7 @@ the correct model anyway, since the bodhisattva vows are taken once, not four ti
 
 Gamification of **study, accumulation and attendance** is in scope, at full strength, and
 `GAMIFICATION.md` is the design. Gamification of **moral conduct** stays out. That line —
-not the presence or absence of game mechanics — is what rules 15 to 17 protect.
+not the presence or absence of game mechanics — is what rules 15, 16 and 18 protect.
 
 The operative distinction: gamify what a person *did*. Never gamify what a person *is*.
 "12,400 of 100,000 prostrations" is a fact. "Level 7 practitioner" is a claim about a person.

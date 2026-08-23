@@ -62,6 +62,21 @@ Rules that follow:
 
 ## Part II — The restraint lattice
 
+**Built.** `data/axes.json` and `tools/lattice.mjs`, gated by `--selftest` and by the edge
+checks in `validate.mjs`. Eleven axes, 39 memberships across the 147, 14 strictness edges —
+**and 8 of those 14 came back `undetermined`.** That ratio is the honest finding: the
+sources mostly do not order these restraints, and a lattice that had ordered them anyway
+would have looked far more useful and been quietly wrong.
+
+What it produces, on real data. For a bodhisattva-vow holder the binding restraint on
+truthful speech is master 136 — *never intentionally speaking a lie, even if only in jest,
+to any single living being there is* — which subsumes both the freedom vow against lying
+and the lay vow about spiritual realizations. That is not a fact anyone would compute by
+hand across 147 entries, and it is stricter than what most holders think they are keeping.
+
+The rest of this section is the original reasoning, kept because the design rationale still
+governs.
+
 This is the engineering core, and I do not think it would be specced from the outside.
 
 A person holding several vows does not hold several independent lists. On any given axis —

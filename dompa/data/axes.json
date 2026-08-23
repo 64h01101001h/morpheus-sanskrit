@@ -1,0 +1,614 @@
+{
+  "set_id": "axes",
+  "doc_kind": "lattice",
+  "set_name_english": "Axes of conduct — which vows land on the same ground, and how they relate",
+  "gated": false,
+  "_authoring_note": "Membership is read off the printed text of data/vow_index.json and is safe. The EDGES are not: strictness between two restraints is a doctrinal claim. Every edge carries a basis of sourced, inferred, or undetermined, and undetermined is first-class — where it appears, the app shows both restraints rather than picking one. Eleven flags are raised here, which is the honest cost of building this at all. Do not let the tidiness of a lattice manufacture a ruling. See FEATURES.md Part II.",
+  "edge_bases": {
+    "sourced": "The relation is stated in the printed text or in a corpus record's own note.",
+    "inferred": "Read from the wording of both members — a qualification present on one and absent on the other. Carries a flag.",
+    "undetermined": "The sources do not settle it. The app shows both restraints and does not order them."
+  },
+  "weight_vs_scope": "Two different orderings, repeatedly conflated. A vow may be GRAVER because of its field (taking from the Jewels) while being NARROWER in scope than a vow it outranks in weight. The lattice orders scope only. Gravity belongs to the weight factors in karma_engine.json.",
+  "axes": [
+    {
+      "id": "killing",
+      "label": "Taking life",
+      "members": [
+        {
+          "master": 2,
+          "set": "refuge",
+          "scope": "Not harming any living being — a commitment of refuge in the Dharma",
+          "duration": "until_death",
+          "note": "Phrased as harm, not killing. Broader in one direction and vaguer in another; see the edges."
+        },
+        {
+          "master": 13,
+          "set": "freedom",
+          "scope": "Killing",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 143,
+          "set": "lay_lifetime",
+          "scope": "Not killing a human or a human fetus",
+          "duration": "until_death",
+          "note": "Narrower than 13 by object: humans specifically."
+        },
+        {
+          "master": 28,
+          "set": "bodhisattva",
+          "scope": "Striking another",
+          "duration": "until_buddhahood",
+          "note": "A different act on the same axis — violence short of killing."
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 13,
+          "than": 143,
+          "basis": "sourced",
+          "why": "Master 143 restricts the object to a human or a human fetus; master 13 is unqualified. The narrower object is legible in the printed text of both."
+        },
+        {
+          "stricter": 2,
+          "than": 13,
+          "basis": "undetermined",
+          "why": "Master 2 restrains harming, which reaches acts that fall short of killing — but it is a refuge commitment rather than a vow of freedom, and whether commitments and vows are commensurable on one scale is not something the source settles. Show both.",
+          "flag": "RF-60"
+        }
+      ],
+      "note": "The app should render 143 as 'and specifically' under 13 rather than as a separate obligation, since a person holding both is not restrained twice.",
+      "review_flags": []
+    },
+    {
+      "id": "stealing",
+      "label": "Taking what is not given",
+      "members": [
+        {
+          "master": 14,
+          "set": "freedom",
+          "scope": "Stealing",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 144,
+          "set": "lay_lifetime",
+          "scope": "Not stealing anything of value",
+          "duration": "until_death",
+          "note": "Qualified by value."
+        },
+        {
+          "master": 31,
+          "set": "bodhisattva",
+          "scope": "Stealing what belongs to the Buddha Jewel",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 32,
+          "set": "bodhisattva",
+          "scope": "Stealing what belongs to the Dharma Jewel",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 33,
+          "set": "bodhisattva",
+          "scope": "Stealing what belongs to the Sangha Jewel",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 55,
+          "set": "bodhisattva",
+          "scope": "Accepting what belongs to the Jewels, to the Sangha, or to an individual monk when someone presents it to you",
+          "duration": "until_buddhahood",
+          "note": "Accepting, not taking — the same axis reached from the other side."
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 14,
+          "than": 144,
+          "basis": "inferred",
+          "why": "Master 144 qualifies the object as 'anything of value'; master 14 does not qualify it. The inference is from the printed wording alone and the qualification may be a gloss rather than a narrowing.",
+          "flag": "RF-61"
+        },
+        {
+          "stricter": 31,
+          "than": 14,
+          "basis": "undetermined",
+          "why": "The Jewels are the heaviest field (see the weight factors), so taking from them is graver — but grave is not the same as strict, and the object is narrower, not wider. Weight and scope are different orderings and the app must not conflate them.",
+          "flag": "RF-62"
+        }
+      ],
+      "note": "A worked case for why weight and scope are separate axes of comparison. Master 31 is heavier than 14 and narrower than it at the same time.",
+      "review_flags": []
+    },
+    {
+      "id": "sexual_conduct",
+      "label": "Sexual conduct",
+      "members": [
+        {
+          "master": 15,
+          "set": "freedom",
+          "scope": "Sexual misconduct",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 146,
+          "set": "lay_lifetime",
+          "scope": "Not committing adultery",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": null,
+          "set": "one_day",
+          "scope": "Any sexual activity whatsoever — complete celibacy for the period",
+          "duration": "until_dawn",
+          "note": "From data/one_day_eight_branches.json, which has no counterpart in the source booklet. See RF-52."
+        }
+      ],
+      "edges": [
+        {
+          "stricter": "one_day_03_sexual_activity",
+          "than": 15,
+          "basis": "sourced",
+          "why": "The corpus record states it directly: 'Unlike the lay vow, which concerns misconduct, this branch is complete celibacy for the duration of the day.' This is the clearest edge in the lattice and the one users most often get wrong."
+        },
+        {
+          "stricter": 15,
+          "than": 146,
+          "basis": "undetermined",
+          "why": "Misconduct is the broader English term and adultery the narrower, but the source gives no definition for either, so reading a containment off two bare labels is exactly the inference rule 3 forbids. Show both.",
+          "flag": "RF-63"
+        }
+      ],
+      "note": "The axis where a one-day vow visibly overrides a lifetime vow for a day and then hands back. Precisely what the lattice exists to compute.",
+      "review_flags": []
+    },
+    {
+      "id": "truthful_speech",
+      "label": "Truthful speech",
+      "members": [
+        {
+          "master": 16,
+          "set": "freedom",
+          "scope": "Lying",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 145,
+          "set": "lay_lifetime",
+          "scope": "Not lying about your spiritual realizations",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 54,
+          "set": "bodhisattva",
+          "scope": "Professing the complete opposite by saying you have seen emptiness directly when you have not",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 135,
+          "set": "bodhisattva",
+          "scope": "The black deed of intentionally deceiving your Lama, or those to whom we make offerings, or any such person, by lying to them",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 136,
+          "set": "bodhisattva",
+          "scope": "The white deed of never intentionally speaking a lie, even if only in jest, to any single living being there is",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 142,
+          "set": "bodhisattva",
+          "scope": "The white deed of maintaining an attitude of total honesty toward every living being, free of any kind of deception",
+          "duration": "until_buddhahood",
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 136,
+          "than": 16,
+          "basis": "inferred",
+          "why": "Master 136 says 'even if only in jest' and 'any single living being there is'. Both phrases widen the scope explicitly, and neither appears on master 16. Strong reading of the printed text, but it is still a reading.",
+          "flag": "RF-64"
+        },
+        {
+          "stricter": 16,
+          "than": 145,
+          "basis": "sourced",
+          "why": "Master 145 restricts the subject matter to spiritual realizations; master 16 is unqualified."
+        },
+        {
+          "stricter": 142,
+          "than": 136,
+          "basis": "undetermined",
+          "why": "Master 142 governs an attitude, master 136 governs speech. An attitude is not obviously stricter than an act, it is a different kind of object. Show both.",
+          "flag": "RF-65"
+        }
+      ],
+      "note": "The most crowded axis in the corpus: six members across three vow classes. For a holder of the bodhisattva vows the binding restraint is 136, which is stricter than the freedom vow most people think they are keeping.",
+      "review_flags": []
+    },
+    {
+      "id": "divisive_speech",
+      "label": "Speech that divides",
+      "members": [
+        {
+          "master": 17,
+          "set": "freedom",
+          "scope": "Divisive talk",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 112,
+          "set": "bodhisattva",
+          "scope": "Failing to assist someone in need who is trying to fix a split between people, out of anger or laziness",
+          "duration": "until_buddhahood",
+          "note": "The positive counterpart, expressed as an omission."
+        }
+      ],
+      "edges": [],
+      "note": "An axis where the freedom vow restrains an act and the bodhisattva vow requires the remedy. Not a strictness relation — a complementary pair, and the app should render them side by side rather than ordered.",
+      "review_flags": []
+    },
+    {
+      "id": "harsh_speech",
+      "label": "Speech that wounds",
+      "members": [
+        {
+          "master": 18,
+          "set": "freedom",
+          "scope": "Harsh words",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 139,
+          "set": "bodhisattva",
+          "scope": "The black deed of saying something unpleasant to a bodhisattva out of anger",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 78,
+          "set": "bodhisattva",
+          "scope": "Losing the four points of the practice of virtue by responding to scolding with scolding",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 81,
+          "set": "bodhisattva",
+          "scope": "Losing the four points of the practice of virtue by responding to being criticized by criticizing",
+          "duration": "until_buddhahood",
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 18,
+          "than": 139,
+          "basis": "inferred",
+          "why": "Master 139 narrows the object to a bodhisattva; master 18 does not qualify the hearer. Narrower object, so wider scope sits with 18 — though 139 is plainly the graver of the two, which is the weight-versus-scope distinction again.",
+          "flag": "RF-66"
+        }
+      ],
+      "note": null,
+      "review_flags": []
+    },
+    {
+      "id": "useless_speech",
+      "label": "Speech without purpose",
+      "members": [
+        {
+          "master": 19,
+          "set": "freedom",
+          "scope": "Useless talk",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 87,
+          "set": "bodhisattva",
+          "scope": "Spending time with busy talk because you enjoy it",
+          "duration": "until_buddhahood",
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 19,
+          "than": 87,
+          "basis": "undetermined",
+          "why": "Master 87 adds a motive — because you enjoy it — which narrows it; master 19 is unqualified. But 'useless' is itself doing work that nobody has defined here, so the containment is not safe to assert.",
+          "flag": "RF-67"
+        }
+      ],
+      "note": null,
+      "review_flags": []
+    },
+    {
+      "id": "craving",
+      "label": "Craving and desire",
+      "members": [
+        {
+          "master": 20,
+          "set": "freedom",
+          "scope": "Craving",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 59,
+          "set": "bodhisattva",
+          "scope": "Allowing thoughts of desire to go on",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 92,
+          "set": "bodhisattva",
+          "scope": "Failing to purge yourself of the meditation obstacle of attraction to objects of the senses",
+          "duration": "until_buddhahood",
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 59,
+          "than": 20,
+          "basis": "undetermined",
+          "why": "Master 59 restrains letting a thought continue, which is a finer-grained object than a settled state of craving — but finer-grained is not the same as stricter, and the source does not relate them.",
+          "flag": "RF-68"
+        }
+      ],
+      "note": "A deed of mind. Not restrained by the freedom vows in the pratimoksha framing, which is why 20 and 59 sitting on one axis is worth surfacing to a user who holds only one of the two.",
+      "review_flags": []
+    },
+    {
+      "id": "ill_will",
+      "label": "Ill-will and anger",
+      "members": [
+        {
+          "master": 21,
+          "set": "freedom",
+          "scope": "Ill-will",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 84,
+          "set": "bodhisattva",
+          "scope": "Allowing thoughts of anger to go on",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 128,
+          "set": "bodhisattva",
+          "scope": "Failure to let go of your anger about something someone else has done to hurt you",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 83,
+          "set": "bodhisattva",
+          "scope": "Refusing to forgive another person when they apologize for doing something wrong to you",
+          "duration": "until_buddhahood",
+          "note": null
+        },
+        {
+          "master": 27,
+          "set": "bodhisattva",
+          "scope": "Failing to accept someone's apology",
+          "duration": "until_buddhahood",
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 27,
+          "than": 83,
+          "basis": "undetermined",
+          "why": "Masters 27 and 83 look near-identical in the printed text, one a root downfall and one a secondary offense. Whether they differ in object, in the four binding factors required, or only in gravity is not readable from the booklet — and a lattice that silently merged them would be hiding a real question.",
+          "flag": "RF-69"
+        }
+      ],
+      "note": "Five members, and two of them may be the same restraint at two gravities. Flagged rather than merged.",
+      "review_flags": []
+    },
+    {
+      "id": "view",
+      "label": "View",
+      "members": [
+        {
+          "master": 22,
+          "set": "freedom",
+          "scope": "Wrong views",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": 44,
+          "set": "bodhisattva",
+          "scope": "Holding wrong views, especially by denying the laws of karma and the existence of past and future lives",
+          "duration": "until_buddhahood",
+          "note": null
+        }
+      ],
+      "edges": [
+        {
+          "stricter": 22,
+          "than": 44,
+          "basis": "undetermined",
+          "why": "Master 44 gives an 'especially', which reads as an emphasis rather than a restriction — so the two may be the same restraint stated twice, at different gravities. The source does not say.",
+          "flag": "RF-70"
+        }
+      ],
+      "note": null,
+      "review_flags": []
+    },
+    {
+      "id": "intoxicants",
+      "label": "Intoxicants",
+      "members": [
+        {
+          "master": 147,
+          "set": "lay_lifetime",
+          "scope": "Not taking alcohol or intoxicants",
+          "duration": "until_death",
+          "note": null
+        },
+        {
+          "master": null,
+          "set": "one_day",
+          "scope": "Consuming anything that intoxicates",
+          "duration": "until_dawn",
+          "note": "From data/one_day_eight_branches.json. See RF-52."
+        }
+      ],
+      "edges": [],
+      "note": "No strictness relation recorded: the two are the same restraint over different periods, and the lattice should say so rather than invent an ordering.",
+      "review_flags": []
+    }
+  ],
+  "review_flags": [
+    {
+      "id": "RF-60",
+      "question": "Are a refuge commitment and a vow of freedom commensurable on one scale of strictness, such that master 2 (not harming) can be said to be stricter or laxer than master 13 (killing)?",
+      "applies_to": [
+        "axes#killing"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-61",
+      "question": "Does 'anything of value' in master 144 narrow the object relative to the unqualified 'Stealing' of master 14, or is it a gloss?",
+      "applies_to": [
+        "axes#stealing"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-62",
+      "question": "Stealing from the Jewels is graver by field. Is it also stricter in scope, or is it narrower in scope and graver in weight at once?",
+      "applies_to": [
+        "axes#stealing"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-63",
+      "question": "Does 'sexual misconduct' (master 15) contain 'adultery' (master 146), and where is either defined?",
+      "applies_to": [
+        "axes#sexual_conduct"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-64",
+      "question": "Does the white deed at master 136 — never lying even in jest, to any single living being — subsume the freedom vow against lying at master 16?",
+      "applies_to": [
+        "axes#truthful_speech"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-65",
+      "question": "Master 142 governs an attitude of honesty; master 136 governs speech. Can an attitude be ordered against an act for strictness at all?",
+      "applies_to": [
+        "axes#truthful_speech"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-66",
+      "question": "Master 139 narrows harsh speech to a bodhisattva as its object. Narrower scope, greater weight — confirm both readings.",
+      "applies_to": [
+        "axes#harsh_speech"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-67",
+      "question": "What defines 'useless' in master 19, and does master 87's added motive narrow it?",
+      "applies_to": [
+        "axes#useless_speech"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-68",
+      "question": "Is restraining a thought from continuing (master 59) a stricter restraint than restraining a settled craving (master 20), or a different object?",
+      "applies_to": [
+        "axes#craving"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-69",
+      "question": "Masters 27 and 83 read near-identically — failing to accept an apology, refusing to forgive one. Do they differ in object, in the binding factors required, or only in gravity?",
+      "applies_to": [
+        "axes#ill_will"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-70",
+      "question": "Master 44 says 'especially by denying the laws of karma'. Is that an emphasis or a restriction, and is 44 the same restraint as master 22?",
+      "applies_to": [
+        "axes#view"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    }
+  ]
+}

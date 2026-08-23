@@ -184,6 +184,30 @@ function corpusChecks(docs) {
   return { errors, warnings }
 }
 
+// --- lattice documents: edges must be justified and their flags declared ----
+function latticeChecks(docs) {
+  const errs = []
+  for (const { name, doc } of docs) {
+    if (doc.doc_kind !== 'lattice') continue
+    const declared = new Set((doc.review_flags ?? []).map((f) => f.id))
+    for (const axis of doc.axes ?? []) {
+      for (const e of axis.edges ?? []) {
+        if (!['sourced', 'inferred', 'undetermined'].includes(e.basis))
+          errs.push(`${name}:${axis.id}: edge ${e.stricter}>${e.than} has no valid basis`)
+        if (!e.why || e.why.length < 30)
+          errs.push(`${name}:${axis.id}: edge ${e.stricter}>${e.than} states no reasoning`)
+        // An inferred edge orders two restraints on a reading rather than a citation.
+        // It must carry a flag, or the reading silently becomes a ruling.
+        if (e.basis === 'inferred' && !e.flag)
+          errs.push(`${name}:${axis.id}: inferred edge ${e.stricter}>${e.than} carries no review flag`)
+        if (e.flag && !declared.has(e.flag))
+          errs.push(`${name}:${axis.id}: edge cites ${e.flag}, which is not declared in this file`)
+      }
+    }
+  }
+  return errs
+}
+
 // --- run -------------------------------------------------------------------
 
 const files = readdirSync(dataDir).filter((f) => f.endsWith('.json') && !f.endsWith('.schema.json')).sort()
@@ -221,7 +245,7 @@ for (const { name, doc } of docs) {
 }
 
 const { errors: cErrors, warnings } = corpusChecks(docs)
-errors.push(...cErrors)
+errors.push(...cErrors, ...latticeChecks(docs))
 
 if (errors.length) {
   console.error(`FAIL — ${errors.length} problem(s):`)
