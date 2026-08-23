@@ -48,6 +48,19 @@ karmic stream; the same virtue without a vow produces merit only in its moment.*
 8. **Tibetan is generated, never typed.** Every Tibetan string is produced from its ACIP
    field and must round-trip back to it. `tools/check_tibetan.py` enforces this and is a
    build gate. A hand-typed string is one nobody can check.
+9. **Nothing leaves the device, and that must be checkable rather than promised.**
+   On Android this is literal: no `android.permission.INTERNET` in the manifest, which any
+   user can verify and which makes a network socket impossible. iOS has no equivalent
+   declarative guarantee — the honest story there is "no networking code, verifiable by
+   reproducible build," and we state the asymmetry rather than papering over it.
+   Read `THREAT-MODEL.md` before touching storage, permissions, or notifications.
+10. **Never run a language model over user content**, on device or otherwise. A model can
+   be induced to produce the verdict rule 5 promises never to produce. This is not a
+   performance or cost decision and is not revisitable on better hardware.
+11. **Never accept a policy from a third party.** No MDM profile, no institution- or
+   teacher-provisioned settings, no remote configuration of what a user must observe.
+   Retreat centres and institutions will ask for proof-of-practice enforcement. The answer
+   is no. Refusing to be evidence for a third party is a feature of this app.
 
 ### On rule 6 — observation, not violation
 
@@ -201,8 +214,31 @@ never by reasoning.** Currently open: RF-01, RF-02, RF-03, RF-10, RF-11, RF-12, 
 RF-21, RF-22 — see the corpus files. A flag with `blocks_render: true` means the field
 renders with its question attached, never as a bare value.
 
+## Privacy and threat model
+
+`THREAT-MODEL.md` is required reading before any work on storage, permissions,
+notifications, backup, or export. Headlines that change implementation:
+
+- iOS third-party data defaults to a protection class that survives lock and is therefore
+  readable by commercial forensic tooling. Use `NSFileProtectionComplete`, and set it on
+  the SQLite `-wal` and `-shm` siblings too, not just the store.
+- The Secure Enclave holds P-256 EC keys only — it cannot hold the database key. Wrap.
+- Excluding data from backup also disables device-to-device migration. A deliberate,
+  passphrase-wrapped manual export is therefore a **launch requirement**, not a v2 feature.
+- **Never put text in a notification.** A lock-screen banner is a disclosure to everyone in
+  the room.
+- **Never store a tantric practice or deity name in plaintext.** The user assigns a private
+  label at setup. This serves samaya, not only privacy.
+- Ship free — an Apple Family Sharing organiser sees every family member's transaction.
+- Do not build a decoy or duress mode. Build **architectural absence** instead: the app's
+  honest public identity is a calendar and reference tool, and the personal layer is
+  materialised by a passphrase rather than hidden. A coerced user saying "it's a calendar
+  app" is then telling the truth, which survives interrogation in a way a decoy does not.
+
 ## What not to build
 
-Streaks, badges, or any aggregate over days. A social feed. Sharing of held vows. A
-"confess" button. Notifications that fire at a boundary to tell someone they are late.
-Any server that receives observation data. Runtime AI generation of doctrinal content.
+Streaks, badges, or any aggregate over days. A social feed. Sharing of held vows. A teacher
+dashboard, ever. A "confess" button. Notifications that fire at a boundary to tell someone
+they are late. Any server that receives observation data. Runtime AI generation of
+doctrinal content — or runtime AI reading of it, per rule 10. A decoy vault. Biometrics as
+the sole unlock.

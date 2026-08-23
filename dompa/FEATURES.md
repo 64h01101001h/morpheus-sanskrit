@@ -236,15 +236,28 @@ does not have a record.
 The dawn ceremony happens at 5am in the dark, one-handed, by someone not fully awake. The
 dusk review happens tired. Neither is a daylight desk interaction.
 
-True dark mode with a red-shifted option, large scalable type, controls in thumb reach, and
-no bright confirmation flashes.
+**Corrected by research — see Part VI.** My first instinct was true dark plus a red-shifted
+night mode. That is wrong for this audience. Dark mode is not straightforwardly better for
+low vision: light-on-dark causes halation for the 30–60% of people with astigmatism, and
+positive polarity measurably outperforms for reading. Our audience skews toward astigmatism
+*and* toward photophobia, which pull opposite ways.
+
+So: ship both polarities, never dark-only, never dark forced as "night mode", remember the
+choice, and make switching a one-tap affordance on the reading screen itself. Where a warm
+low-light mode is offered, give it a lightness floor well above true black rather than
+red-on-black, keep glyphs at 7:1 against that ground, and name it by purpose ("preserve
+night vision when leaving the room") rather than by colour.
+
+Plus: large scalable type, controls in thumb reach, no bright confirmation flashes, and the
+boundary interaction operable **without looking** — bottom-anchored, long-press rather than
+tap, haptic confirmation.
 
 *Non-obvious because* accessibility work is usually scoped as compliance. Here it is the
-primary usage condition, and Tibetan script's deep vertical stacks make type scaling a
-harder problem than usual.
+primary usage condition, and Tibetan's deep vertical stacks make type scaling a harder
+problem than usual — Tibetan needs its own scale offset, not one global slider.
 
-*Risk:* Tibetan rendering at large sizes and in low contrast is genuinely difficult. This
-constrains font choice, which constrains the platform. See Part V.
+*Risk:* Tibetan rendering at large sizes and low contrast is genuinely difficult. This
+constrains font choice, which constrains the platform. See Part V and Part VI.
 
 ### 11. Portable, owned, exportable records
 
@@ -319,8 +332,135 @@ lateral features. Their findings go into Part VI.
 
 ## Part VI — Findings from research
 
-*Pending. This section will carry the sourced results from the four research teams,
-with recommendations reconciled against Parts I–V.*
+Four teams. The first has reported; the others are still out and their sections will be
+added as they land.
+
+### VI.1 — Privacy, accessibility, and further lateral ideas
+
+Security findings moved to their own document: **`THREAT-MODEL.md`**. It is not optional
+reading — two apps in exactly this category have already caused real harm (Muslim Pro sold
+location data that reached US Special Operations Command; The Pillar bought commercial app
+data to out a Catholic priest, and a Catholic group later confirmed a program of buying app
+data to trace clergy). Citizen Lab has documented a decade of targeted mobile attacks
+against Tibetan organisations specifically. This is not a hypothetical threat model.
+
+#### The finding that conflicts with your brief
+
+Research recommends going further than the `Observation` model in `SPEC.md`: build a schema
+with **no field capable of expressing "I broke X."** The only recordable object would be a
+*question the user wants to raise*, with optional sealed text.
+
+Why it is strong: it moves rule 5 from a UI policy that someone could later optimise away
+to a **structural impossibility**. And it means that even a fully decrypted, fully compelled
+database contains **no admission** — only the fact that someone had a question. Legally and
+pastorally, a question and a confession are different objects.
+
+Why it conflicts: you explicitly asked for the app to record where vows are broken as well
+as kept.
+
+**Proposed synthesis, for your decision:**
+
+| kind | keeps your brief | keeps the finding |
+|---|---|---|
+| `kept` | ✅ recorded | carries no admission |
+| `strained` | ✅ recorded | carries no admission |
+| `unclear` | ✅ recorded | carries no admission |
+| ~~`departed`~~ → **`raised`** | records that something happened, on this deed, on this day | it is a *question raised*, not a *fault admitted* |
+
+You still get a record at the moment and place you asked for. What you do not get is a
+database field whose contents are a confession. The user who wants to write the narrative
+still can, into sealed text — but the app never *prompts* for one, and the structured field
+never holds one.
+
+**This is your call.** It is a real narrowing of what you asked for, in exchange for a real
+property. Flagged rather than decided.
+
+#### Design changes adopted
+
+- **Idea 10 corrected.** Dark mode is not better for low vision — halation from astigmatism
+  affects 30–60% of people, and positive polarity measurably outperforms for reading. Ship
+  both polarities; never dark-only; never force dark as "night mode". Red-on-black almost
+  certainly hurts reading and the rod/rhodopsin benefit is a *navigation* benefit, not a
+  legibility one. **UNVERIFIED** — no evidence found either way for low-vision reading
+  specifically; treat as reasoned inference.
+- **Tibetan needs its own type scale.** Latin line-height defaults clip Tibetan stacks:
+  normal Tibetan wants ≥1.8, mantra and dharani with complex stacks 2.2–2.4, against a
+  Latin 1.5. Font `OS/2` metrics must accommodate the tallest valid stack or the OS clips
+  at accessibility sizes. **Bundle a vetted Tibetan font; do not rely on the system one
+  being present and correct.** Line breaking is at tsheg-bar boundaries, not characters.
+  This lands squarely on the platform decision in Part V.
+- **Screen readers need three channels, not one.** Wylie is an *orthographic* transliteration
+  — it was never a pronunciation system — so a screen reader that speaks it as a word
+  produces gibberish either way. Correct treatment: Tibetan tagged `lang=bo` with a real
+  Tibetan voice; **Wylie spelled out verbatim** ("Wylie spelling: b, s, g, r, u, b, s"),
+  because spelling a spelling is semantically right; phonetics read as speech in the user's
+  own language. Ship a per-user default and a rotor action for the others — a blind
+  Tibetan-literate monastic, a blind Western student, and a sighted low-vision user want
+  three different behaviours. No published guidance on this exists; this is a genuine gap
+  and arguably worth publishing about. Recorded in the `tibetan-terminology` skill.
+- **One-handed, eyes-free boundary interaction.** ~49% of phone use is one-handed and 75%
+  of interactions are thumb-driven. Primary action bottom-third and horizontally centred,
+  bottom sheets over top bars, long-press rather than tap for accidental-activation
+  resistance, haptic confirmation. The 5am interaction should not require looking.
+
+#### New features worth adding
+
+- **Self-imposed shield via Apple's Screen Time API.** `FamilyActivityPicker` returns
+  **opaque tokens only Apple's frameworks can resolve** — we can apply a restriction the
+  user chose while being *structurally incapable of learning what their temptation is*.
+  That is exactly the property this app wants, and almost nobody uses the API this way.
+  Caveats: needs the Family Controls entitlement (manual approval, reviewers associate it
+  with parental control), the API is known-buggy, and **Android has no equivalent** —
+  `UsageStatsManager` gives you actual app names, the opposite privacy property. Do not
+  build the Android side symmetrically. Omit it, or offer self-imposed DND only.
+- **The hand-back.** First-class, judgement-free support for formally *returning* a vow —
+  which the pratimoksha system provides for, and which silent lapse is worse than. Every
+  habit and commitment app assumes monotonic accumulation; supporting graceful exit is
+  nearly unheard of and is pastorally important. **Do not ship this without lineage-holder
+  review.** It is the one feature where getting the procedure wrong causes real harm.
+- **Never name the practice.** The user assigns a private label to any tantric practice at
+  setup. A decrypted database yields "the morning one" rather than a yidam's name. This
+  serves samaya directly — an app displaying a deity's name on a lock screen is arguably a
+  samaya problem in itself. Nudge at setup; do not enforce.
+- **Scrupulosity guard.** If the reflection surface is opened repeatedly in a short window,
+  the app reduces its own availability. An app that becomes *less* available the more it is
+  used — precisely inverted engagement optimisation, addressing a documented failure mode
+  of religious self-examination. Make it friction, not a lock; keep the counter a decaying
+  in-memory value, never persisted.
+- **Your own voice, from a good day, on a hardware button.** A line the user recorded
+  themselves, bound to the iOS Action Button / Back Tap or an Android Quick Settings tile,
+  firing without opening a visibly religious app. Grounded in implementation-intention
+  research (pooled d ≈ 0.65 across 94 studies). The intervention content is the user's own
+  past self, which sidesteps the app moralising at anyone. Risk: an audio recording of
+  someone discussing their vows is the most sensitive object the app will ever hold, and
+  playback in public is itself a disclosure — ship a haptic-and-text-only variant as the
+  default.
+- **Counting only where the tradition counts.** This dissolves the apparent tension between
+  "no gamification" and the fact that Tibetan practice is full of counting. A liturgical
+  count — ngondro accumulations, mantra repetitions — is a **target set by a teacher with a
+  defined endpoint**, not an open-ended score. So: show the raw accumulated number and the
+  target. Never a daily rate, a projection, a days-remaining, or a comparison.
+
+#### The design precedent to study
+
+**Sabbath mode.** The Zomet Institute has spent 45+ years engineering appliances and lifts
+to be halachically usable — by *removing* capability rather than adding it. That is a far
+better model for this project than any wellness app, and it is the closest existing
+tradition of designing technology to obey a religious constraint.
+
+**And a process recommendation:** *Confession: A Roman Catholic App* obtained an imprimatur
+before launch, and framed itself explicitly as an aid to, never a replacement for, an
+encounter with a person. Do the equivalent — lineage-holder review before shipping, not
+after.
+
+#### The critique to read before writing any marketing copy
+
+Ronald Purser's *McMindfulness* argues that mindfulness was commodified by severing it from
+its ethical and communal context. Purser is himself an ordained Zen teacher, which makes
+the critique hard to dismiss. **A vow app is precisely the artefact that could re-sever
+sila from sangha.** The teacher-relationship design — a document handed over once, never a
+dashboard — is the answer to Purser, and it should be stated as such rather than left
+implicit.
 
 ---
 
