@@ -1,0 +1,443 @@
+{
+  "corpus_id": "one_day_vows",
+  "corpus_version": "0.1.0",
+  "vow_class": "one_day",
+  "variant": "shared",
+  "authored": {
+    "by": "handoff scaffold",
+    "on": "2026-08-23",
+    "from_sources_in_hand": false,
+    "note": "Authored from the general presentation of the eight branches, without HGM or any commentary physically consulted. Every record therefore ships alignment=unverified with reconciliation_required=true, which caps the corpus at tier T2 until someone reads the text. Folios and Tibetan excerpts are null and are to stay null until read; tib_unicode is null by design and is generated from tib_wylie at build time. Records are authored at the level the pratimoksa and Mahayana forms hold in common (variant=shared) pending open decision D4."
+  },
+
+  "review_flags": [
+    {
+      "id": "RF-01",
+      "question": "When a branch outside the morality group is fully breached, is the vow damaged (nyams pa) for the remainder of the period, or lost (btang ba) until the next dawn — and does the answer differ between the pratimoksa and the Mahayana form?",
+      "applies_to": [
+        "one_day.intoxicants#damage_model",
+        "one_day.high_seats#damage_model",
+        "one_day.untimely_food#damage_model",
+        "one_day.adornment_and_performance#damage_model"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "A completed breach of any of the eight ends the vow for the period, the groups differing in weight but not in effect.",
+          "attributed_to": null,
+          "note": "Simplest, and the one an implementer will reach for. Being simplest is not evidence."
+        },
+        {
+          "reading": "A completed breach of one of the four morality branches ends the vow; a breach of the conscientiousness or ascetic-practice branches damages it, leaving something that can be repaired within the day.",
+          "attributed_to": null,
+          "note": "If this is right, the Downfall Analyzer needs a repair path and the one-day loop needs its nyams edge. That is a real amount of code resting on an unread page."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-02",
+      "question": "Do garland, scent, and ornament together with song, dance, and instrumental music constitute a single branch, and does the restraint reach attending a performance as well as performing one?",
+      "applies_to": [
+        "one_day.adornment_and_performance#name",
+        "one_day.adornment_and_performance#restraint",
+        "one_day.adornment_and_performance#factors.action"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "One branch. Splitting adornment from performance is what the ten-precept enumeration does, and it compensates by adding the branch on accepting gold and silver to reach ten. Holding them together is what keeps the count at eight.",
+          "attributed_to": "the ten-precept (sramanera) enumeration, read against the eight",
+          "note": "This is an inference from how the two lists relate, not a citation. It is the reason the seed record keeps them together, and it is exactly what wants checking."
+        },
+        {
+          "reading": "Two branches, with a merge elsewhere in the list preserving the count of eight.",
+          "attributed_to": null,
+          "note": null
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-03",
+      "question": "What height is permitted for a seat or bed under the sixth branch, measured from what to what — and is the restraint on height, on costliness, or on both jointly?",
+      "applies_to": [
+        "one_day.high_seats#factors.basis",
+        "one_day.high_seats#restraint"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "One cubit (khru gang).",
+          "attributed_to": null,
+          "note": null
+        },
+        {
+          "reading": "Eight fingerwidths of the Sugata, measured at the legs below the frame, following the Vinaya presentation of beds.",
+          "attributed_to": null,
+          "note": "A different measure of a different thing — legs, not seating surface. If both readings are in circulation they may not be in conflict at all, which would be worth knowing before the UI states a number."
+        },
+        {
+          "reading": "Height and costliness as two conditions rather than one, reading 'mtho zhing che ba' as high and great.",
+          "attributed_to": null,
+          "note": null
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    }
+  ],
+
+  "records": [
+    {
+      "id": "one_day.killing",
+      "ordinal": 1,
+      "group": "morality",
+      "name": {
+        "en": "Refraining from killing",
+        "tib_wylie": "srog gcod pa spong ba",
+        "tib_unicode": null,
+        "skt_iast": "prāṇātipātād viratiḥ"
+      },
+      "restraint": "To refrain, for the period of the vow, from taking the life of any living being — by one's own hand, by directing another, or through any instrument or arrangement.",
+      "factors": {
+        "basis": "A living being other than oneself.",
+        "intention": {
+          "recognition": "Recognizing the being as living, and as the being it in fact is.",
+          "motivation": "The wish that it die.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "The act of killing, done oneself or through another, by any method.",
+        "completion": "The being dies, and dies before the one who acted."
+      },
+      "damage_model": {
+        "on_full_breach": "btang_ba",
+        "note": "A branch of the morality group, on which the vow itself stands. A completed breach is standardly presented as loss of the vow for the remainder of the period rather than damage to it."
+      },
+      "exceptions": [],
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The divergence among the four schools on the one-day vow lies in what kind of thing the vow itself is — whether a subtle non-revealing form is acquired at dawn — not in how this branch is drawn. That question is corpus-level and belongs on the Continuum and Settings screens, not repeated per branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
+    },
+
+    {
+      "id": "one_day.stealing",
+      "ordinal": 2,
+      "group": "morality",
+      "name": {
+        "en": "Refraining from taking what is not given",
+        "tib_wylie": "ma byin par len pa spong ba",
+        "tib_unicode": null,
+        "skt_iast": "adattādānād viratiḥ"
+      },
+      "restraint": "To refrain, for the period of the vow, from taking anything owned by another that has not been given — by force, by stealth, or by deception, oneself or through another.",
+      "factors": {
+        "basis": "An article belonging to another.",
+        "intention": {
+          "recognition": "Recognizing the article as belonging to another and as not given.",
+          "motivation": "The wish to make it one's own.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "Taking it — by force, by stealth, or by deceit — oneself or through another.",
+        "completion": "The thought arises that it is now one's own."
+      },
+      "damage_model": {
+        "on_full_breach": "btang_ba",
+        "note": "A branch of the morality group. See one_day.killing."
+      },
+      "exceptions": [],
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "As with the first branch, the school divergence concerns the nature of the vow rather than the drawing of this branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
+    },
+
+    {
+      "id": "one_day.sexual_activity",
+      "ordinal": 3,
+      "group": "morality",
+      "name": {
+        "en": "Refraining from sexual activity",
+        "tib_wylie": "mi tshangs par spyod pa spong ba",
+        "tib_unicode": null,
+        "skt_iast": "abrahmacaryād viratiḥ"
+      },
+      "restraint": "To refrain, for the period of the vow, from sexual activity of any kind. The restraint is complete abstinence for the period, not the avoidance of misconduct within it.",
+      "factors": {
+        "basis": "Any being that could serve as the object of the act.",
+        "intention": {
+          "recognition": "Recognizing the object as such.",
+          "motivation": "The wish to engage in the act.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "The physical approach and engagement.",
+        "completion": "The culmination the sources specify: the coming together of the two, with the sensation experienced."
+      },
+      "damage_model": {
+        "on_full_breach": "btang_ba",
+        "note": "A branch of the morality group. See one_day.killing."
+      },
+      "exceptions": [],
+      "variant_notes": {
+        "pratimoksa": null,
+        "mahayana": null,
+        "contrast_lay_lifetime": "The lay lifetime vow restrains sexual misconduct; this branch restrains sexual activity altogether for the period. The two are different restraints, not one restraint at two strengths, and the difference is the usual reason a lay practitioner takes the one-day vow at all. The UI must not present them on a shared scale."
+      },
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The school divergence concerns the nature of the vow rather than the drawing of this branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
+    },
+
+    {
+      "id": "one_day.lying",
+      "ordinal": 4,
+      "group": "morality",
+      "name": {
+        "en": "Refraining from lying",
+        "tib_wylie": "rdzun du smra ba spong ba",
+        "tib_unicode": null,
+        "skt_iast": "mṛṣāvādād viratiḥ"
+      },
+      "restraint": "To refrain, for the period of the vow, from saying what one holds to be untrue to a person able to understand it — whether by speech, by gesture, or by a silence that answers.",
+      "factors": {
+        "basis": "A person able to understand what is conveyed, and a matter one holds to be otherwise than one states it.",
+        "intention": {
+          "recognition": "Recognizing that what one is about to convey differs from how one holds the matter to be.",
+          "motivation": "The wish to make the other believe it.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "Conveying it — by speech, by gesture, or by withholding where withholding answers.",
+        "completion": "The other person understands what was conveyed."
+      },
+      "damage_model": {
+        "on_full_breach": "btang_ba",
+        "note": "A branch of the morality group. See one_day.killing."
+      },
+      "exceptions": [],
+      "variant_notes": {
+        "pratimoksa": null,
+        "mahayana": null,
+        "contrast_lay_lifetime": "Some presentations draw the fourth branch of the lay lifetime vow narrowly, at the great lie — a false claim to spiritual attainment. This branch is not drawn that way; it is false speech generally. Do not carry the narrow reading across from the lifetime vow's presentation."
+      },
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The school divergence concerns the nature of the vow rather than the drawing of this branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
+    },
+
+    {
+      "id": "one_day.intoxicants",
+      "ordinal": 5,
+      "group": "conscientiousness",
+      "name": {
+        "en": "Refraining from intoxicants",
+        "tib_wylie": "chang spong ba",
+        "tib_unicode": null,
+        "skt_iast": "surāmaireyamadyapramādasthānād viratiḥ"
+      },
+      "restraint": "To refrain, for the period of the vow, from consuming anything that intoxicates.",
+      "factors": {
+        "basis": "A substance that intoxicates.",
+        "intention": {
+          "recognition": "Recognizing it as intoxicating.",
+          "motivation": "The wish to consume it.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "Consuming it.",
+        "completion": "It is swallowed."
+      },
+      "damage_model": {
+        "on_full_breach": "contested",
+        "note": "The single branch of the conscientiousness group. Whether a completed breach ends the vow or damages it is open — see RF-01. This branch sits by itself precisely because it is the hinge: it protects the other seven rather than restraining an act of its own weight, which is an argument for either answer."
+      },
+      "exceptions": [
+        {
+          "text": "A substance taken as medicine, in a quantity and manner where intoxication is neither sought nor produced.",
+          "status": "requires_commentary_check",
+          "note": "Widely practised. Not verified here, and the boundary — where medicine ends — is the part that will actually be asked about."
+        },
+        {
+          "text": "Whether any quantity at all completes the branch, or only an amount sufficient to intoxicate.",
+          "status": "requires_commentary_check",
+          "note": "Recorded as an exception for want of a better slot; it is really a question about the completion factor. If the answer is 'any quantity', the medicinal exception above narrows sharply."
+        }
+      ],
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The school divergence concerns the nature of the vow rather than the drawing of this branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": ["RF-01"]
+    },
+
+    {
+      "id": "one_day.high_seats",
+      "ordinal": 6,
+      "group": "ascetic_practice",
+      "name": {
+        "en": "Refraining from high or costly seats and beds",
+        "tib_wylie": "khri stan mtho zhing che ba spong ba",
+        "tib_unicode": null,
+        "skt_iast": "uccaśayanamahāśayanād viratiḥ"
+      },
+      "restraint": "To refrain, for the period of the vow, from sitting or lying on a seat or bed that exceeds the permitted height or the permitted costliness. The permitted measure is not stated here — see RF-03 — and must not be supplied by the interface.",
+      "factors": {
+        "basis": "A seat or bed exceeding what the branch permits. What that is, and whether it is a matter of height, of costliness, or of both, is open — see RF-03.",
+        "intention": {
+          "recognition": "Recognizing the seat as one the branch excludes.",
+          "motivation": "The wish to sit or lie upon it.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "Taking one's place upon it.",
+        "completion": "Sitting or lying upon it."
+      },
+      "damage_model": {
+        "on_full_breach": "contested",
+        "note": "A branch of the ascetic-practice group. See RF-01."
+      },
+      "exceptions": [],
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The school divergence concerns the nature of the vow rather than the drawing of this branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": ["RF-01", "RF-03"]
+    },
+
+    {
+      "id": "one_day.untimely_food",
+      "ordinal": 7,
+      "group": "ascetic_practice",
+      "name": {
+        "en": "Refraining from eating at the wrong time",
+        "tib_wylie": "dus ma yin pa'i zas spong ba",
+        "tib_unicode": null,
+        "skt_iast": "vikālabhojanād viratiḥ"
+      },
+      "restraint": "To refrain from eating between midday and the dawn that ends the period. The one branch of the eight with a clock in it — and the clock is the sun's, not the wall's.",
+      "factors": {
+        "basis": "Food, taken after the boundary has passed.",
+        "intention": {
+          "recognition": "Recognizing that the time has passed and that what is taken is food.",
+          "motivation": "The wish to eat it.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "Eating.",
+        "completion": "It is swallowed."
+      },
+      "damage_model": {
+        "on_full_breach": "contested",
+        "note": "A branch of the ascetic-practice group. See RF-01."
+      },
+      "exceptions": [
+        {
+          "text": "Water.",
+          "status": "standard",
+          "note": null
+        },
+        {
+          "text": "Medicine taken as medicine.",
+          "status": "requires_commentary_check",
+          "note": null
+        },
+        {
+          "text": "Clear liquids that are not food — and where tea with milk falls.",
+          "status": "requires_commentary_check",
+          "note": "This is the question practitioners actually ask, every afternoon. Worth resolving early for that reason alone."
+        }
+      ],
+      "variant_notes": {
+        "pratimoksa": null,
+        "mahayana": null,
+        "contrast_lay_lifetime": null
+      },
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The school divergence concerns the nature of the vow rather than the drawing of this branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": ["RF-01"]
+    },
+
+    {
+      "id": "one_day.adornment_and_performance",
+      "ordinal": 8,
+      "group": "ascetic_practice",
+      "name": {
+        "en": "Refraining from ornament, scent, song, dance, and music",
+        "tib_wylie": "phreng ba dang dri dang rgyan dang gar dang glu dang rol mo spong ba",
+        "tib_unicode": null,
+        "skt_iast": "nṛtyagītavāditamālāgandhavilepanadhāraṇamaṇḍanavibhūṣaṇasthānād viratiḥ"
+      },
+      "restraint": "To refrain, for the period of the vow, from garlands, scent, and ornament, and from song, dance, and instrumental music. Held here as a single branch — see RF-02, which is what keeps the count at eight.",
+      "factors": {
+        "basis": "Ornament, scent, or performance, as the branch draws them.",
+        "intention": {
+          "recognition": "Recognizing what is worn or done as falling under the branch.",
+          "motivation": "The wish to adorn oneself, or to perform.",
+          "affliction": "Any of the three poisons present as the force behind the wish."
+        },
+        "action": "Putting it on, applying it, or performing. Whether attending a performance one does not give is inside the action is open — see RF-02.",
+        "completion": "The adorning or the performance takes place."
+      },
+      "damage_model": {
+        "on_full_breach": "contested",
+        "note": "A branch of the ascetic-practice group. See RF-01."
+      },
+      "exceptions": [
+        {
+          "text": "What is worn without any wish to beautify — a ring worn habitually, an occupational or medical item — does not meet the intention factor.",
+          "status": "standard",
+          "note": "Strictly this is the intention factor doing its work rather than an exception granted against it. Recorded here because that is where an implementer will look for it."
+        },
+        {
+          "text": "Song, music, and dance offered to the Three Jewels.",
+          "status": "requires_commentary_check",
+          "note": "Commonly taught as outside the restraint. Not verified here."
+        }
+      ],
+      "four_schools": {
+        "not_differentiated": true,
+        "basis_for_claim": "The school divergence concerns the nature of the vow rather than the drawing of this branch."
+      },
+      "entitlement": { "tier": "T2", "tier_is_placeholder": true },
+      "source": { "hgm_ref": null, "folio": null, "tib_excerpt": null },
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": ["RF-01", "RF-02"]
+    }
+  ]
+}
