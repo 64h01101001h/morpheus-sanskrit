@@ -180,6 +180,8 @@ rendered as a prompt, a nag, or a locked preview.
 | `data/ten_deeds.json` | Ten non-virtues + ten virtues, both standpoints, four branches, four results | no | authored, 10/10 |
 | `data/one_day_eight_branches.json` | The eight branches | no | authored, 8/8 |
 | `data/karma_engine.json` | Four branches of a deed; **four binding factors**; four forces; weight factors and the field | no | authored, 4 frames |
+| `data/vow_index.json` | **All 147 vows of the source booklet, verbatim** | no | complete, `matches_hgm`, sequence gated |
+| `data/hgm_source.json` | The source edition, its citation system, and what has been read | no | D5 resolved |
 | `data/courses.json` | ACI course number to tier mapping | no | ACI 7 confirmed; the rest are empty slots |
 | `data/vow.schema.json` | Record shape for vow-set documents | — | covers vow sets; ten-deeds and karma-engine schemas are a Phase 1 gap, structurally checked meanwhile |
 
@@ -193,9 +195,22 @@ Everything above ships `alignment: "unverified"` and is capped accordingly. See 
 | `deviation` | Departs from HGM; `DEVIATION` marker with justification required | its own tier, deviation visible on the Sources screen |
 | `unverified` | Authored from general presentation, not yet reconciled | **overview tiers only — no commentary-tier render** |
 
-Every record in the repo is currently `unverified`, because HGM was not in hand when they
-were authored. That is the honest state and the cap is what makes rule 2 structural rather
-than aspirational. `RESEARCH.md` §4 describes the reconciliation tool that closes this.
+**HGM is now in hand.** The source booklet — *THE VOWS*, adapted from "The Book," Geshe
+Michael Roach and Lobsang Chunzin, Version 10 / 11-24-07 — has been photographed and
+transcribed. All 147 of its vows are `matches_hgm` in `data/vow_index.json`.
+
+The citation system turned out to be simpler than a folio scheme: the booklet prints a
+master number 1–147 beside every entry. **Cite the master number.** Folio fields can stay
+null permanently without blocking anything.
+
+What remains `unverified`: the ten-deeds detail beyond its English terminology, the karma
+engine frames that predate the source, and all eight one-day-vow records — the booklet has
+no one-day vow section at all, which is RF-52.
+
+The index is a distinct document kind and carries printed text and numbering **only**.
+Definition, four branches, exceptions and the four-school panel are *absent*, not
+null-filled, because the booklet does not give them. They arrive per vow as each is studied,
+each with its own alignment. `RESEARCH.md` §4 describes the reconciliation pattern.
 
 ### The four binding factors
 
@@ -255,15 +270,19 @@ Requirements on it:
 - Cognition Classifier → not needed here; do not import
 - ACIP transliteration + pronunciation rendering → import as-is
 
-### Build gates — all five, in CI
+### Build gates — all six, in CI
 
 ```
-node tools/validate.mjs                                     # schema + corpus invariants
+node tools/validate.mjs                                     # schema, corpus invariants, master sequence
 python3 tools/check_tibetan.py                              # Tibetan says what the ACIP says
 python3 tools/check_shaping.py --font <ship font> --stress  # the ship font can draw it
 python3 tools/build_search_index.py --selftest              # every script is findable
-node tools/rotation.mjs --selftest                          # every set touched, every item cycles
+node tools/rotation.mjs --selftest                          # the scheduler's guarantees hold
+node tools/plan_day.mjs --profile ordained --coverage       # every held vow is reached, on real data
 ```
+
+`plan_day.mjs` is also the app's core loop in miniature: index → held-vow profile → rotation
+→ six checkpoints with actual vow text. Run it to see what a day looks like.
 
 Each converts a rule someone is supposed to remember into one the build enforces. That is the
 pattern; extend it rather than writing more prose.
@@ -282,8 +301,8 @@ Phase 4 — gated monastic/tantric tiers, course link table, debate mode.
   The Bodhisattva Vows; the rest of the mapping is not filled in.
 - Bhikṣuṇī count: 364 per Mūlasarvāstivāda — confirm which enumeration ships
 - Does CloudKit sync of *held vows* raise a privacy concern worth avoiding entirely?
-- Which HGM edition and folio system is canonical? Blocks every `folio` field, and
-  therefore every `unverified` → `matches_hgm` transition, and therefore all commentary tier.
+- ~~Which HGM edition and folio system is canonical?~~ **Resolved.** *THE VOWS*, Version 10
+  / 11-24-07, cited by master number 1–147. No folio system needed.
 - Does the corpus model the pratimokṣa one-day vow, the Mahayana one-day vow, or both as
   variants? They share the eight branches and differ on motivation, on who may confer, and
   on what is lost.
@@ -291,9 +310,11 @@ Phase 4 — gated monastic/tantric tiers, course link table, debate mode.
 ## Review flags
 
 `review_flags` mark places where a commentary check is owed. **They are cleared by reading,
-never by reasoning.** Fifteen currently open: RF-01 to RF-06 (the eight branches, the vow
-day's boundaries), RF-10 to RF-12 (the ten deeds), RF-20 to RF-22 (the karma engine),
-RF-30 (course mapping), RF-40 (merit multipliers) — see the corpus files. A flag with `blocks_render: true` means the field
+never by reasoning.** Eighteen currently open: RF-01 to RF-06 (the eight branches and the
+vow day's boundaries), RF-10 to RF-12 (the ten deeds), RF-20 to RF-22 (the karma engine),
+RF-30 (course mapping), RF-40 (merit multipliers), RF-51 to RF-53 (the source's own
+framing, the missing one-day section, and whether tundruk is offered outside tantra).
+RF-50 is resolved. See the corpus files. A flag with `blocks_render: true` means the field
 renders with its question attached, never as a bare value.
 
 ## Privacy and threat model
@@ -316,6 +337,26 @@ notifications, backup, or export. Headlines that change implementation:
   honest public identity is a calendar and reference tool, and the personal layer is
   materialised by a passphrase rather than hidden. A coerced user saying "it's a calendar
   app" is then telling the truth, which survives interrogation in a way a decoy does not.
+
+## The checkpoint day
+
+Six checkpoints is **HGM's own instruction**, not a product decision — *tundruk*, six
+sessions, page 16 of the source. It is a tantric practice, so a user holding no tantric vows
+is adopting a rhythm rather than fulfilling a commitment, and the copy must not blur that
+(RF-53).
+
+The checkpoint screen is likewise **specified rather than designed**: the Concentric Circle
+Theory, pages 15–16, now in `data/karma_engine.json`. Free-associate backwards from the
+centre until you hit something, and record three things in this order — a **positive** first,
+then a **negative** (which explicitly includes what you did to hurt yourself), then **one
+very specific small thing** to do in the next 24 to 48 hours.
+
+That the positive comes first is the source's own warrant for rule 6.
+
+`tools/rotation.mjs` decides which vows appear at which checkpoint; `tools/plan_day.mjs`
+runs it against the real corpus. Note the constraint it exposed: seven sections do not fit
+in six checkpoints, so the four bodhisattva sections are grouped as one vow class — which is
+the correct model anyway, since the bodhisattva vows are taken once, not four times.
 
 ## Gamification — scope amended
 
