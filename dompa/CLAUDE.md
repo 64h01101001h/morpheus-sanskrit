@@ -17,9 +17,38 @@ among six, but the ground on which the rest stand. The thesis the app teaches, a
 every screen should quietly reinforce: *a virtue held under vow produces an unbroken
 karmic stream; the same virtue without a vow produces merit only in its moment.*
 
-## Stack (assumed — confirm before first build)
+## Stack — decided, see `PLATFORM.md`
 
-- SwiftUI + SwiftData, iOS 17+
+**Kotlin Multiplatform for the shared core; native SwiftUI and Jetpack Compose for every UI
+surface.** Android is in scope, so the previous iOS-only assumption is retired. The premise
+that drove it — Tibetan renders badly on Android — was tested and is out of date; the shaper
+handles it correctly. What decided it instead: the vow logic, corpus decoder and
+`dayBoundaries()` must not diverge between platforms, and widgets, notifications and watch
+are native work in every stack anyway.
+
+- Kotlin Multiplatform core; SwiftUI (iOS, watchOS, WidgetKit) + Compose (Android, Glance,
+  Wear OS)
+- **Bundle Noto Serif Tibetan 2.103** (SIL OFL 1.1). Never rely on the system font — AOSP
+  ships a 2018 build. Tibetan needs a **2.815 em line box**; no default will give it that.
+- Room KMP 3.x or SQLDelight. **Not Realm** — end of life, 30 September 2025.
+- Astronomy: Kastro (Apache-2.0) in commonMain. **The depression angle is a setting, not a
+  constant** — see RF-06.
+
+## Companion documents
+
+| File | Covers |
+|---|---|
+| `SPEC.md` | the screens |
+| `FEATURES.md` | design exploration, the restraint lattice, research findings |
+| `THREAT-MODEL.md` | **required before any storage, permissions or notification work** |
+| `PLATFORM.md` | stack decision, Tibetan rendering, fonts, astronomy, notification limits |
+| `OBSERVANCE.md` | how other traditions present contested boundaries; the record model; scrupulosity |
+| `STUDY.md` | offline search, the Tibetan calendar, memorisation, licensed text data |
+| `RESEARCH.md` | installable tooling survey |
+
+## Legacy note
+
+- SwiftUI + SwiftData, iOS 17+ (superseded — see above)
 - Local-first. No account required. CloudKit sync optional, off by default.
 - Content ships as bundled JSON, validated against `data/vow.schema.json` at build time.
 - Shares engine services with **Rigs Lam** where possible (see Reuse below).
@@ -61,21 +90,44 @@ karmic stream; the same virtue without a vow produces merit only in its moment.*
    teacher-provisioned settings, no remote configuration of what a user must observe.
    Retreat centres and institutions will ask for proof-of-practice enforcement. The answer
    is no. Refusing to be evidence for a third party is a feature of this app.
+12. **Never ask the user to rate sincerity, effort, or quality of intention.** No slider on
+   how sorry they were, no "how focused was your practice." The pastoral rule is *consider
+   the sorrow as having been adequate*; the clinical reading is that inviting that
+   self-audit is the compulsion, not the cure.
+13. **Past days close, and ambiguity resolves to the prior state.** Editing a closed record
+   stays possible but is never surfaced, suggested, or notified — no re-review flow, no
+   week-in-review screen, no reassurance surface anywhere. Where the user answered
+   `unclear`, the app never re-asks. This has warrant in two traditions independently:
+   *al-yaqin la yazulu bi-shakk* (certainty is not removed by doubt) and the Catholic
+   scrupulosity rule against re-confessing what is closed. See `OBSERVANCE.md` §4–5.
+14. **A boundary is a record, not a number.** Every computed boundary carries
+   `{instant, opinionId, parameters, derivation, citation}`, and the render layer must
+   refuse to display a bare instant. This is rule 3 enforced by the type system rather than
+   by discipline — the KosherJava principle: there is no `getSofZmanShma()`, only
+   `getSofZmanShmaGRA()` and `getSofZmanShmaMGA72Minutes()`. See `OBSERVANCE.md` §1.
 
 ### On rule 6 — observation, not violation
 
-The unit of record is an **Observation**, and it has four kinds:
+The unit of record is an **Observation**. Five kinds — revised from four after research;
+see `OBSERVANCE.md` §6 for the reasoning and `FEATURES.md` Part VI for the decision Adam
+still owes on it:
 
 | kind | meaning |
 |---|---|
-| `kept` | the branch was in play and held |
-| `strained` | it came under pressure and held |
-| `departed` | the user's own assessment that it did not hold |
-| `unclear` | the user does not know, and says so |
+| `kept` | in play and held |
+| `exempt` | the obligation did not apply — expired, superseded by a stricter vow, or an exception in the corpus |
+| `unclear` | the user does not know. Resolves to the prior state. **The app never re-asks.** |
+| `raised` | the user has something to bring to a teacher. Optional sealed text. **Not an admission.** |
+| `discharging` | a repair is open, with a reason attached and the applicable procedure. Closes when the user closes it. |
 
-`unclear` is a first-class answer that propagates through the Analyzer without collapsing
-to either side. `departed` is entered **by the user, never by the app** — that is rule 5
-restated at the data layer, and it is why the field is called `departed` and not `broken`.
+Three things this buys. `exempt` is a first-class state rather than an absence — a vow that
+did not apply was not missed. `raised` gives the user somewhere to put what happened without
+the schema ever holding a confession; a compelled database then contains the fact that
+someone had a question, not an admission. `discharging` gives them a way *out*, with a
+reason field that forces situational rather than global attribution — which is exactly the
+mechanism a streak counter inverts.
+
+Nothing here is ever entered by the app. That is rule 5 restated at the data layer.
 
 Most of a practising life is `kept`, and the app should look like that. If the interface
 makes `departed` the visually loud state, it has inverted the thesis: the vow's whole
@@ -186,6 +238,18 @@ Requirements on it:
 - Reason Validator → exception-clause reasoning
 - Cognition Classifier → not needed here; do not import
 - ACIP transliteration + pronunciation rendering → import as-is
+
+### Build gates — all four, in CI
+
+```
+node tools/validate.mjs                                     # schema + corpus invariants
+python3 tools/check_tibetan.py                              # Tibetan says what the ACIP says
+python3 tools/check_shaping.py --font <ship font> --stress  # the ship font can draw it
+python3 tools/build_search_index.py --selftest              # every script is findable
+```
+
+Each converts a rule someone is supposed to remember into one the build enforces. That is the
+pattern; extend it rather than writing more prose.
 
 ## Build order
 

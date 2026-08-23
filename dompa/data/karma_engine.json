@@ -457,7 +457,8 @@
       "alignment": "unverified",
       "reconciliation_required": true,
       "review_flags": [
-        "RF-22"
+        "RF-22",
+        "RF-40"
       ]
     }
   ],
@@ -497,6 +498,23 @@
         "weight_factors#components"
       ],
       "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-40",
+      "question": "What multiplier, if any, do the sources give for deeds performed on the great holy days and on full and new moon days, and which source gives which figure?",
+      "applies_to": [
+        "weight_factors#components"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "Published figures conflict by three orders of magnitude — 100,000, 10 million, 100 million, and 300 million all appear in circulation for the great holy days.",
+          "attributed_to": "several teaching organisations, disagreeing",
+          "note": "The app must never compute or assert a multiplier. Ship each figure as a sourced editorial claim, attributed, with the disagreement visible. A number rendered without its source would be exactly the invented content rule 3 forbids, and the disagreement here is wide enough that any single figure is a choice."
+        }
+      ],
       "status": "open",
       "resolution": null,
       "blocks_render": true

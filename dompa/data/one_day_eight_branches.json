@@ -143,6 +143,11 @@
       ],
       "candidate_readings": [
         {
+          "reading": "Ramp into the fallback rather than jumping to it, and mark every derived boundary in the UI as derived.",
+          "attributed_to": "the Muslim World League Fiqh Council's adopted high-latitude method, 2009",
+          "note": "Their rule shifts the boundary by five minutes a day into the disappearance period rather than switching regime overnight, and requires derived times to carry a distinguishing symbol. A discontinuity in a religious boundary is itself a harm, since the holder's practice changes overnight for reasons that are an artefact of the model. Better than the scaffold's earlier guess that the app should simply decline to compute — declining is honest, ramping and marking is honest and usable."
+        },
+        {
           "reading": "Use the times computed for the nearest latitude at which the boundary is defined.",
           "attributed_to": "the convention several Islamic prayer-time systems adopt for the same problem",
           "note": "Borrowed from a tradition that faced this first and at scale. Borrowing the computation is not the same as borrowing the ruling, and the app must not present it as though it were."
@@ -156,6 +161,39 @@
           "reading": "A teacher decides locally; the app declines to compute and says so.",
           "attributed_to": null,
           "note": "The only option that does not have the app quietly making a doctrinal ruling in a calculation. Probably the correct default."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-06",
+      "question": "What defines dawn for the purpose of this vow? The traditional test is the light by which the lines on one's palm become visible. That does not map onto a fixed solar depression angle, and -6 degrees civil twilight is an astronomical convention rather than a Vinaya definition. What angle, or what other rule, should the app default to?",
+      "applies_to": [
+        "one_day_eight_branches#duration",
+        "one_day_08_food_after_midday#duration"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "-6 degrees, civil twilight begin.",
+          "attributed_to": "astronomical convention, adopted by the scaffold as a placeholder",
+          "note": "Chosen because it is the closest standard definition, not because a source gives it. That is exactly the kind of substitution rule 3 exists to prevent, so it is flagged rather than shipped silently."
+        },
+        {
+          "reading": "A different depression angle, per tradition or per teacher.",
+          "attributed_to": null,
+          "note": "Implies the angle must be a user-visible setting, not a constant. Rules out any astronomy library that does not accept a custom angle."
+        },
+        {
+          "reading": "Not an angle at all — an observational test the holder performs.",
+          "attributed_to": null,
+          "note": "If this is right, the app's role is to prompt the test, not to compute the time."
+        },
+        {
+          "reading": "Not one answer but a named set: the app ships every reading it can source, each named after the authority that produced it, and the holder selects.",
+          "attributed_to": "the KosherJava zmanim library's API convention",
+          "note": "That library has no unqualified getter for a contested time — only getSofZmanShmaGRA, getSofZmanShmaMGA72Minutes, and so on. Applied here it would mean the app never computes 'dawn', only 'dawn per X'. It resolves the flag by making the contest explicit rather than by settling it, which may be the only honest resolution available."
         }
       ],
       "status": "open",
@@ -723,7 +761,8 @@
       "review_flags": [
         "RF-01",
         "RF-04",
-        "RF-05"
+        "RF-05",
+        "RF-06"
       ]
     }
   ]
