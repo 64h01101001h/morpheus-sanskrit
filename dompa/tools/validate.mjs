@@ -117,7 +117,7 @@ const BINDING_FACTOR_TIERS = new Set(['bodhisattva', 'secret'])
 const BANNED_IN_CONTENT = [/\bstreak\b/i, /\bisBroken\b/, /\bdays clean\b/i]
 
 function records(doc) {
-  return [...(doc.vows ?? []), ...(doc.deeds ?? []), ...(doc.frames ?? [])]
+  return [...(doc.vows ?? []), ...(doc.deeds ?? []), ...(doc.frames ?? []), ...(doc.courses ?? [])]
 }
 
 function corpusChecks(docs) {

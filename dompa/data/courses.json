@@ -1,0 +1,91 @@
+{
+  "set_id": "aci_course_map",
+  "set_name_english": "ACI course numbers → tiers and content gates",
+  "gated": false,
+  "_authoring_note": "The mapping table for open decision D1. Only entries with confirmed:true are settled; everything else is a slot awaiting Adam's catalogue. An unconfirmed entry must never be used to gate content — gating on a guess puts material behind the wrong door in both directions, which is the single failure mode the gate exists to prevent. tier_gate null means this course does not gate a tier, or we do not yet know that it does.",
+  "courses": [
+    {
+      "id": "aci_course_07",
+      "number": 7,
+      "title": "The Bodhisattva Vows",
+      "tier_gate": "bodhisattva",
+      "gates_content": [
+        "bodhisattva root vows",
+        "bodhisattva secondary vows",
+        "the four binding factors as applied to bodhisattva roots"
+      ],
+      "confirmed": true,
+      "confirmed_by": "Adam, in session; corroborated by the ACI course listing",
+      "url": null,
+      "note": "The four binding factors themselves stay ungated — they are an analytic frame, and a person needs them to understand what they would be taking on. Their application to specific root vows is what this course gates.",
+      "review_flags": [
+        "RF-30"
+      ]
+    }
+  ],
+  "unmapped_tiers": [
+    {
+      "tier": "ten_deeds",
+      "expected_gate": "none",
+      "note": "Ungated by design. Rule 7."
+    },
+    {
+      "tier": "one_day",
+      "expected_gate": "none",
+      "note": null
+    },
+    {
+      "tier": "lay_partial",
+      "expected_gate": "none",
+      "note": null
+    },
+    {
+      "tier": "lay_full",
+      "expected_gate": "none",
+      "note": null
+    },
+    {
+      "tier": "lay_celibate",
+      "expected_gate": "none",
+      "note": null
+    },
+    {
+      "tier": "novice",
+      "expected_gate": "ordination",
+      "note": "Attestation, not a course."
+    },
+    {
+      "tier": "probationer",
+      "expected_gate": "ordination",
+      "note": null
+    },
+    {
+      "tier": "full_ordination",
+      "expected_gate": "ordination",
+      "note": null
+    },
+    {
+      "tier": "bodhisattva",
+      "expected_gate": "ceremony",
+      "note": "ACI 7 maps here — confirmed."
+    },
+    {
+      "tier": "secret",
+      "expected_gate": "empowerment",
+      "note": "Attestation, not a course. See CLAUDE.md."
+    }
+  ],
+  "review_flags": [
+    {
+      "id": "RF-30",
+      "question": "Which ACI course numbers gate the commentary tier for each vow set, and is the gate course completion or course enrollment?",
+      "applies_to": [
+        "aci_course_map#courses"
+      ],
+      "candidate_readings": [],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": false
+    }
+  ]
+}

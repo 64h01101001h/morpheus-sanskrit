@@ -11,60 +11,216 @@
     {
       "id": "RF-01",
       "question": "When a subsidiary branch (5 through 8) is fully transgressed, is the day's vow damaged and repairable within the day, or lost until the next dawn? Does the answer differ between the pratimoksha and the Mahayana form of the vow?",
-      "applies_to": ["one_day_05_intoxicants#repair", "one_day_06_entertainment_adornment#repair", "one_day_07_high_seats#repair", "one_day_08_food_after_midday#repair"],
-      "candidate_readings": [
-        { "reading": "Transgression of any of the eight ends the vow for the period; the groups differ in weight but not in effect.", "attributed_to": null, "note": "Simplest, and the one an implementer reaches for. Being simplest is not evidence." },
-        { "reading": "Transgression of a root branch ends the vow; transgression of a subsidiary branch damages it, leaving something repairable within the day.", "attributed_to": "the shipped seed data, which asserts this", "note": "If this is right the Analyzer needs a repair path and the day loop needs a damaged state. That is real code resting on an unread page." }
+      "applies_to": [
+        "one_day_05_intoxicants#repair",
+        "one_day_06_entertainment_adornment#repair",
+        "one_day_07_high_seats#repair",
+        "one_day_08_food_after_midday#repair"
       ],
-      "status": "open", "resolution": null, "blocks_render": true
+      "candidate_readings": [
+        {
+          "reading": "Transgression of any of the eight ends the vow for the period; the groups differ in weight but not in effect.",
+          "attributed_to": null,
+          "note": "Simplest, and the one an implementer reaches for. Being simplest is not evidence."
+        },
+        {
+          "reading": "Transgression of a root branch ends the vow; transgression of a subsidiary branch damages it, leaving something repairable within the day.",
+          "attributed_to": "the shipped seed data, which asserts this",
+          "note": "If this is right the Analyzer needs a repair path and the day loop needs a damaged state. That is real code resting on an unread page."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
     },
     {
       "id": "RF-02",
       "question": "Are song, dance, and entertainment enumerated together with ornament, cosmetics, and scent as a single branch, and does the restraint reach attending a performance as well as giving one?",
-      "applies_to": ["one_day_06_entertainment_adornment#names", "one_day_06_entertainment_adornment#definition"],
-      "candidate_readings": [
-        { "reading": "One branch. Splitting them is what the ten-precept enumeration does, compensating with the branch on accepting gold and silver to reach ten. Holding them together is what keeps this count at eight.", "attributed_to": "the ten-precept enumeration read against the eight", "note": "An inference from how the two lists relate, not a citation. It is why the record keeps them together, and it is exactly what wants checking." },
-        { "reading": "Two branches, with a merge elsewhere preserving the count.", "attributed_to": null, "note": null }
+      "applies_to": [
+        "one_day_06_entertainment_adornment#names",
+        "one_day_06_entertainment_adornment#definition"
       ],
-      "status": "open", "resolution": null, "blocks_render": true
+      "candidate_readings": [
+        {
+          "reading": "One branch. Splitting them is what the ten-precept enumeration does, compensating with the branch on accepting gold and silver to reach ten. Holding them together is what keeps this count at eight.",
+          "attributed_to": "the ten-precept enumeration read against the eight",
+          "note": "An inference from how the two lists relate, not a citation. It is why the record keeps them together, and it is exactly what wants checking."
+        },
+        {
+          "reading": "Two branches, with a merge elsewhere preserving the count.",
+          "attributed_to": null,
+          "note": null
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
     },
     {
       "id": "RF-03",
       "question": "What height is permitted for a seat or bed under the seventh branch, measured from what to what, and is the restraint on height, on costliness, or on both jointly?",
-      "applies_to": ["one_day_07_high_seats#complete_transgression"],
-      "candidate_readings": [
-        { "reading": "One cubit.", "attributed_to": null, "note": null },
-        { "reading": "Eight fingerwidths of the Sugata, measured at the legs below the frame, following the Vinaya presentation of beds.", "attributed_to": null, "note": "A different measure of a different thing — legs, not seating surface. If both are in circulation they may not conflict at all, which is worth knowing before the UI states a number." },
-        { "reading": "Height and costliness as two conditions rather than one.", "attributed_to": null, "note": null }
+      "applies_to": [
+        "one_day_07_high_seats#complete_transgression"
       ],
-      "status": "open", "resolution": null, "blocks_render": true
+      "candidate_readings": [
+        {
+          "reading": "One cubit.",
+          "attributed_to": null,
+          "note": null
+        },
+        {
+          "reading": "Eight fingerwidths of the Sugata, measured at the legs below the frame, following the Vinaya presentation of beds.",
+          "attributed_to": null,
+          "note": "A different measure of a different thing — legs, not seating surface. If both are in circulation they may not conflict at all, which is worth knowing before the UI states a number."
+        },
+        {
+          "reading": "Height and costliness as two conditions rather than one.",
+          "attributed_to": null,
+          "note": null
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
     },
     {
       "id": "RF-12",
       "question": "Orthography: the corpus writes the fourth branch 'brdzun du smra ba'. 'rdzun du smra ba' is also current. Which spelling ships?",
-      "applies_to": ["one_day_04_lying_attainments#names.acip", "deed_04_lying#names.acip"],
-      "candidate_readings": [
-        { "reading": "brdzun du smra ba", "attributed_to": "this file, upstream", "note": null },
-        { "reading": "rdzun du smra ba", "attributed_to": null, "note": "Both attested. A house-style decision, not a doctrinal one." }
+      "applies_to": [
+        "one_day_04_lying_attainments#names.acip",
+        "deed_04_lying#names.acip"
       ],
-      "status": "open", "resolution": null, "blocks_render": false
+      "candidate_readings": [
+        {
+          "reading": "brdzun du smra ba",
+          "attributed_to": "this file, upstream",
+          "note": null
+        },
+        {
+          "reading": "rdzun du smra ba",
+          "attributed_to": null,
+          "note": "Both attested. A house-style decision, not a doctrinal one."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": false
+    },
+    {
+      "id": "RF-04",
+      "question": "A one-day vow is taken at dawn and the holder crosses longitudes before the next dawn. Which dawn ends it: dawn at the place it was taken, dawn wherever the holder now is, or the completion of a full day's duration measured some other way?",
+      "applies_to": [
+        "one_day_eight_branches#duration",
+        "one_day_08_food_after_midday#duration"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "Dawn at the holder's current location.",
+          "attributed_to": null,
+          "note": "Flying east, the vow can end after roughly fourteen hours. Flying west it can run past thirty. Neither is obviously wrong, and the difference is not small."
+        },
+        {
+          "reading": "Dawn at the location where the vow was taken.",
+          "attributed_to": null,
+          "note": "Stable, but means the vow can end at local midday where the holder actually is."
+        },
+        {
+          "reading": "A fixed duration from the taking, independent of place.",
+          "attributed_to": null,
+          "note": "Would depart from the dawn-to-dawn framing the sources use."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
+    },
+    {
+      "id": "RF-05",
+      "question": "At latitudes where civil twilight does not end in summer, or the sun does not rise in winter, dawn is undefined and solar noon is degenerate. What convention governs the vow's boundaries there — and is that a question the texts answer or one a teacher decides?",
+      "applies_to": [
+        "one_day_eight_branches#duration",
+        "one_day_08_food_after_midday#duration"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "Use the times computed for the nearest latitude at which the boundary is defined.",
+          "attributed_to": "the convention several Islamic prayer-time systems adopt for the same problem",
+          "note": "Borrowed from a tradition that faced this first and at scale. Borrowing the computation is not the same as borrowing the ruling, and the app must not present it as though it were."
+        },
+        {
+          "reading": "Divide the interval between the last defined boundaries.",
+          "attributed_to": null,
+          "note": null
+        },
+        {
+          "reading": "A teacher decides locally; the app declines to compute and says so.",
+          "attributed_to": null,
+          "note": "The only option that does not have the app quietly making a doctrinal ruling in a calculation. Probably the correct default."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": true
     }
   ],
   "vows": [
     {
       "id": "one_day_01_killing",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 1,
-      "grade": "root", "gated": false,
-      "names": { "tibetan": "སྲོག་གཅོད་པ།", "acip": "srog gcod pa", "pronunciation": "sok chöpa", "sanskrit": "prāṇātipāta", "english": "killing", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 1,
+      "grade": "root",
+      "gated": false,
+      "names": {
+        "tibetan": "སྲོག་གཅོད་པ།",
+        "acip": "srog gcod pa",
+        "pronunciation": "sok chöpa",
+        "sanskrit": "prāṇātipāta",
+        "english": "killing",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "To take the life of any living being, from a human down to an insect, with the intention to do so.",
       "illustration": "Swatting a mosquito during the day of the vow.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": "Expires at the following dawn regardless of when taken." },
-      "complete_transgression": { "factors": ["a living being as basis", "recognizing it as such", "intention to kill", "the act", "death before one's own"], "note": null },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": "Expires at the following dawn regardless of when taken."
+      },
+      "complete_transgression": {
+        "factors": [
+          "a living being as basis",
+          "recognizing it as such",
+          "intention to kill",
+          "the act",
+          "death before one's own"
+        ],
+        "note": null
+      },
       "exceptions": [],
-      "repair": { "procedure": "The vow for that day is lost and cannot be restored within the same day; retake at the next dawn with the four forces applied.", "window": "next dawn", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "The vow for that day is lost and cannot be restored within the same day; retake at the next dawn with the four forces applied.",
+        "window": "next dawn",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null },
-        { "work": "Essence of the Ocean of Discipline", "author": "Tsongkhapa", "role": "commentary", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        },
+        {
+          "work": "Essence of the Ocean of Discipline",
+          "author": "Tsongkhapa",
+          "role": "commentary",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "The vow is non-revealing form; killing destroys that subtle physical continuum outright.",
@@ -72,23 +228,66 @@
         "cittamatra": "The seed in the foundation consciousness is overpowered; the being killed is not external to the mind that apprehends it.",
         "prasangika": "The vow was a mere absence imputed on the continuum; the act ends the absence, and nothing with a nature of its own was destroyed."
       },
-      "deed_links": ["deed_01_killing"],
-      "related_vow_ids": ["lay_01_killing"], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": []
+      "deed_links": [
+        "deed_01_killing"
+      ],
+      "related_vow_ids": [
+        "lay_01_killing"
+      ],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
     },
     {
       "id": "one_day_02_stealing",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 2,
-      "grade": "root", "gated": false,
-      "names": { "tibetan": "མ་བྱིན་པར་ལེན་པ།", "acip": "ma byin par len pa", "pronunciation": "ma jinpar lenpa", "sanskrit": "adattādāna", "english": "stealing", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 2,
+      "grade": "root",
+      "gated": false,
+      "names": {
+        "tibetan": "མ་བྱིན་པར་ལེན་པ།",
+        "acip": "ma byin par len pa",
+        "pronunciation": "ma jinpar lenpa",
+        "sanskrit": "adattādāna",
+        "english": "stealing",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "To take what has not been given, by any means, from one who owns it.",
       "illustration": "Taking an object belonging to another with the intent to keep it.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": null },
-      "complete_transgression": { "factors": ["an article owned by another", "recognizing it as such", "intention to take", "the act", "the thought that it is now one's own"], "note": null },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": null
+      },
+      "complete_transgression": {
+        "factors": [
+          "an article owned by another",
+          "recognizing it as such",
+          "intention to take",
+          "the act",
+          "the thought that it is now one's own"
+        ],
+        "note": null
+      },
       "exceptions": [],
-      "repair": { "procedure": "Retake at the next dawn with the four forces applied.", "window": "next dawn", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "Retake at the next dawn with the four forces applied.",
+        "window": "next dawn",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "Loss of the non-revealing form acquired at the dawn ceremony.",
@@ -96,23 +295,65 @@
         "cittamatra": "Owner, object, and taker arise from a single ripening; the imprint is nonetheless planted.",
         "prasangika": "Ownership itself is imputed by convention; the vow tracks that convention without either being findable under analysis."
       },
-      "deed_links": ["deed_02_stealing"],
-      "related_vow_ids": ["lay_02_stealing"], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": []
+      "deed_links": [
+        "deed_02_stealing"
+      ],
+      "related_vow_ids": [
+        "lay_02_stealing"
+      ],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
     },
     {
       "id": "one_day_03_sexual_activity",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 3,
-      "grade": "root", "gated": false,
-      "names": { "tibetan": "མི་ཚངས་སྤྱོད།", "acip": "mi tshangs spyod", "pronunciation": "mi tsang chö", "sanskrit": "abrahmacarya", "english": "all sexual activity", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 3,
+      "grade": "root",
+      "gated": false,
+      "names": {
+        "tibetan": "མི་ཚངས་སྤྱོད།",
+        "acip": "mi tshangs spyod",
+        "pronunciation": "mi tsang chö",
+        "sanskrit": "abrahmacarya",
+        "english": "all sexual activity",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "Any sexual activity whatsoever. Unlike the lay vow, which concerns misconduct, this branch is complete celibacy for the duration of the day.",
       "illustration": "Any sexual act during the period of the vow, including with one's spouse.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": "Note the difference from the lay vow — this is the branch users most often misunderstand. Surface prominently." },
-      "complete_transgression": { "factors": ["an appropriate object", "intention", "the act", "completion"], "note": null },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": "Note the difference from the lay vow — this is the branch users most often misunderstand. Surface prominently."
+      },
+      "complete_transgression": {
+        "factors": [
+          "an appropriate object",
+          "intention",
+          "the act",
+          "completion"
+        ],
+        "note": null
+      },
       "exceptions": [],
-      "repair": { "procedure": "Retake at the next dawn with the four forces applied.", "window": "next dawn", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "Retake at the next dawn with the four forces applied.",
+        "window": "next dawn",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "The subtle form taken on is of the celibate type for the day's duration.",
@@ -120,23 +361,66 @@
         "cittamatra": "The object of abstention is of one nature with the mind abstaining.",
         "prasangika": "That the same act is neutral under one vow and a downfall under another shows the vow is imputation, not intrinsic property."
       },
-      "deed_links": ["deed_03_sexual_misconduct"],
-      "related_vow_ids": ["lay_03_sexual_misconduct", "lay_celibate_pure_conduct"], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": []
+      "deed_links": [
+        "deed_03_sexual_misconduct"
+      ],
+      "related_vow_ids": [
+        "lay_03_sexual_misconduct",
+        "lay_celibate_pure_conduct"
+      ],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": []
     },
     {
       "id": "one_day_04_lying_attainments",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 4,
-      "grade": "root", "gated": false,
-      "names": { "tibetan": "བརྫུན་དུ་སྨྲ་བ།", "acip": "brdzun du smra ba", "pronunciation": "dzün du mawa", "sanskrit": "mṛṣāvāda", "english": "lying, especially a false claim of spiritual attainment", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 4,
+      "grade": "root",
+      "gated": false,
+      "names": {
+        "tibetan": "བརྫུན་དུ་སྨྲ་བ།",
+        "acip": "brdzun du smra ba",
+        "pronunciation": "dzün du mawa",
+        "sanskrit": "mṛṣāvāda",
+        "english": "lying, especially a false claim of spiritual attainment",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "To speak what one knows to be untrue with intent to deceive; the root form is a false claim to spiritual realization or attainment.",
       "illustration": "Claiming to have achieved a level of meditative concentration one has not.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": null },
-      "complete_transgression": { "factors": ["a person who understands", "intention to deceive", "the statement", "the other's comprehension"], "note": null },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": null
+      },
+      "complete_transgression": {
+        "factors": [
+          "a person who understands",
+          "intention to deceive",
+          "the statement",
+          "the other's comprehension"
+        ],
+        "note": null
+      },
       "exceptions": [],
-      "repair": { "procedure": "Retake at the next dawn with the four forces applied.", "window": "next dawn", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "Retake at the next dawn with the four forces applied.",
+        "window": "next dawn",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "Speech is revealing form; its opposite terminates the non-revealing form held.",
@@ -144,25 +428,72 @@
         "cittamatra": "Speaker, hearer, and comprehension are a single appearance; the imprint lands regardless.",
         "prasangika": "Truth and falsity are established relative to convention, which is exactly the level at which the vow operates and binds."
       },
-      "deed_links": ["deed_04_lying"],
-      "related_vow_ids": ["lay_04_lying"], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": ["RF-12"]
+      "deed_links": [
+        "deed_04_lying"
+      ],
+      "related_vow_ids": [
+        "lay_04_lying"
+      ],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-12"
+      ]
     },
     {
       "id": "one_day_05_intoxicants",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 5,
-      "grade": "branch", "gated": false,
-      "names": { "tibetan": "ཆང་།", "acip": "chang", "pronunciation": "chang", "sanskrit": "madya", "english": "intoxicants", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 5,
+      "grade": "branch",
+      "gated": false,
+      "names": {
+        "tibetan": "ཆང་།",
+        "acip": "chang",
+        "pronunciation": "chang",
+        "sanskrit": "madya",
+        "english": "intoxicants",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "To consume alcohol or other substances that cloud the mind.",
       "illustration": "A glass of wine with dinner during the day of the vow.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": null },
-      "complete_transgression": { "factors": ["an intoxicating substance", "recognition", "intention to consume", "consumption"], "note": "Subsidiary branch — transgression damages rather than destroys the day's vow. Confirm against commentary before shipping this claim." },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": null
+      },
+      "complete_transgression": {
+        "factors": [
+          "an intoxicating substance",
+          "recognition",
+          "intention to consume",
+          "consumption"
+        ],
+        "note": "Subsidiary branch — transgression damages rather than destroys the day's vow. Confirm against commentary before shipping this claim."
+      },
       "exceptions": [
-        { "condition": "Substances taken as prescribed medicine, without intent to intoxicate.", "source_ref": "Essence of the Ocean of Discipline" }
+        {
+          "condition": "Substances taken as prescribed medicine, without intent to intoxicate.",
+          "source_ref": "Essence of the Ocean of Discipline"
+        }
       ],
-      "repair": { "procedure": "Confession and the four forces; the day's vow is weakened rather than lost.", "window": "same day", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "Confession and the four forces; the day's vow is weakened rather than lost.",
+        "window": "same day",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "The subtle form is impaired but not wholly destroyed.",
@@ -171,24 +502,68 @@
         "prasangika": "Degrees of damage are themselves imputed distinctions, useful precisely because nothing here has a fixed nature."
       },
       "deed_links": [],
-      "related_vow_ids": ["lay_05_intoxicants"], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": ["RF-01"]
+      "related_vow_ids": [
+        "lay_05_intoxicants"
+      ],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-01"
+      ]
     },
     {
       "id": "one_day_06_entertainment_adornment",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 6,
-      "grade": "branch", "gated": false,
-      "names": { "tibetan": "གར་དང་གླུ།", "acip": "gar dang glu", "pronunciation": "gar dang lu", "sanskrit": null, "english": "song, dance, ornaments, and perfume", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 6,
+      "grade": "branch",
+      "gated": false,
+      "names": {
+        "tibetan": "གར་དང་གླུ།",
+        "acip": "gar dang glu",
+        "pronunciation": "gar dang lu",
+        "sanskrit": null,
+        "english": "song, dance, ornaments, and perfume",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "To sing, dance, attend entertainments, or wear jewelry, cosmetics, and scent for the sake of attractiveness.",
       "illustration": "Attending a concert, or putting on perfume, during the day of the vow.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": null },
-      "complete_transgression": { "factors": ["the object", "intention of enjoyment or adornment", "the act"], "note": "Traditionally enumerated as one branch though it covers two families of act. Confirm enumeration convention before shipping." },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": null
+      },
+      "complete_transgression": {
+        "factors": [
+          "the object",
+          "intention of enjoyment or adornment",
+          "the act"
+        ],
+        "note": "Traditionally enumerated as one branch though it covers two families of act. Confirm enumeration convention before shipping."
+      },
       "exceptions": [
-        { "condition": "Ritual music, chanting, and offerings made as practice rather than entertainment.", "source_ref": "Essence of the Ocean of Discipline" }
+        {
+          "condition": "Ritual music, chanting, and offerings made as practice rather than entertainment.",
+          "source_ref": "Essence of the Ocean of Discipline"
+        }
       ],
-      "repair": { "procedure": "Confession and the four forces.", "window": "same day", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "Confession and the four forces.",
+        "window": "same day",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "Impairment of the day's non-revealing form.",
@@ -197,24 +572,68 @@
         "prasangika": "Beauty and adornment exist by name and label; the branch trains one to see that directly."
       },
       "deed_links": [],
-      "related_vow_ids": [], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": ["RF-01", "RF-02"]
+      "related_vow_ids": [],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-01",
+        "RF-02"
+      ]
     },
     {
       "id": "one_day_07_high_seats",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 7,
-      "grade": "branch", "gated": false,
-      "names": { "tibetan": "ཁྲི་སྟན་མཐོན་པོ།", "acip": "khri stan mthon po", "pronunciation": "tri ten tönpo", "sanskrit": null, "english": "high or luxurious seats and beds", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 7,
+      "grade": "branch",
+      "gated": false,
+      "names": {
+        "tibetan": "ཁྲི་སྟན་མཐོན་པོ།",
+        "acip": "khri stan mthon po",
+        "pronunciation": "tri ten tönpo",
+        "sanskrit": null,
+        "english": "high or luxurious seats and beds",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "To sit or lie upon an elevated or luxurious seat or bed, out of pride or indulgence.",
       "illustration": "Sleeping on an ornate raised bed during the day of the vow.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": null },
-      "complete_transgression": { "factors": ["a seat exceeding the permitted height or quality", "recognition", "intention", "use"], "note": "Permitted height is specified in the commentaries; value pending corpus pass." },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": null
+      },
+      "complete_transgression": {
+        "factors": [
+          "a seat exceeding the permitted height or quality",
+          "recognition",
+          "intention",
+          "use"
+        ],
+        "note": "Permitted height is specified in the commentaries; value pending corpus pass."
+      },
       "exceptions": [
-        { "condition": "Use required by illness or infirmity.", "source_ref": "Essence of the Ocean of Discipline" }
+        {
+          "condition": "Use required by illness or infirmity.",
+          "source_ref": "Essence of the Ocean of Discipline"
+        }
       ],
-      "repair": { "procedure": "Confession and the four forces.", "window": "same day", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "Confession and the four forces.",
+        "window": "same day",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "Impairment of the day's subtle form.",
@@ -223,25 +642,72 @@
         "prasangika": "'High' is established only in dependence on 'low' — a seat is not tall from its own side, which is the whole lesson of the branch."
       },
       "deed_links": [],
-      "related_vow_ids": [], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": ["RF-01", "RF-03"]
+      "related_vow_ids": [],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-01",
+        "RF-03"
+      ]
     },
     {
       "id": "one_day_08_food_after_midday",
-      "tier": "one_day", "set_id": "one_day_eight_branches", "index": 8,
-      "grade": "branch", "gated": false,
-      "names": { "tibetan": "དུས་མ་ཡིན་པའི་ཟས།", "acip": "dus ma yin pa'i zas", "pronunciation": "dü ma yinpé sé", "sanskrit": null, "english": "eating at the improper time", "hgm_locked": true, "deviation": null },
+      "tier": "one_day",
+      "set_id": "one_day_eight_branches",
+      "index": 8,
+      "grade": "branch",
+      "gated": false,
+      "names": {
+        "tibetan": "དུས་མ་ཡིན་པའི་ཟས།",
+        "acip": "dus ma yin pa'i zas",
+        "pronunciation": "dü ma yinpé sé",
+        "sanskrit": null,
+        "english": "eating at the improper time",
+        "hgm_locked": true,
+        "deviation": null
+      },
       "definition": "To consume solid food after the midpoint of the day.",
       "illustration": "Eating dinner during the day of the vow.",
-      "duration": { "kind": "until_dawn", "term_years": null, "note": "Midday is computed from local solar noon, not clock noon. Implementation must use solar calculation." },
-      "complete_transgression": { "factors": ["solid food", "the time being past midday", "recognition", "consumption"], "note": null },
+      "duration": {
+        "kind": "until_dawn",
+        "term_years": null,
+        "note": "Midday is computed from local solar noon, not clock noon. Implementation must use solar calculation."
+      },
+      "complete_transgression": {
+        "factors": [
+          "solid food",
+          "the time being past midday",
+          "recognition",
+          "consumption"
+        ],
+        "note": null
+      },
       "exceptions": [
-        { "condition": "Permitted liquids as specified in the commentaries; enumeration pending corpus pass.", "source_ref": "Essence of the Ocean of Discipline" },
-        { "condition": "Medicine required for illness.", "source_ref": "Essence of the Ocean of Discipline" }
+        {
+          "condition": "Permitted liquids as specified in the commentaries; enumeration pending corpus pass.",
+          "source_ref": "Essence of the Ocean of Discipline"
+        },
+        {
+          "condition": "Medicine required for illness.",
+          "source_ref": "Essence of the Ocean of Discipline"
+        }
       ],
-      "repair": { "procedure": "Confession and the four forces.", "window": "same day", "retakeable": true, "source_ref": "Essence of the Ocean of Discipline" },
+      "repair": {
+        "procedure": "Confession and the four forces.",
+        "window": "same day",
+        "retakeable": true,
+        "source_ref": "Essence of the Ocean of Discipline"
+      },
       "sources": [
-        { "work": "Vinaya Sutra", "author": "Gunaprabha", "role": "root", "folio": null, "excerpt_tibetan": null, "excerpt_english": null }
+        {
+          "work": "Vinaya Sutra",
+          "author": "Gunaprabha",
+          "role": "root",
+          "folio": null,
+          "excerpt_tibetan": null,
+          "excerpt_english": null
+        }
       ],
       "schools": {
         "vaibhashika": "The day's form is impaired at the moment of consumption.",
@@ -250,8 +716,15 @@
         "prasangika": "The clearest case in the corpus: nothing changes in the food. Only the imputation shifts."
       },
       "deed_links": [],
-      "related_vow_ids": [], "course_refs": [],
-      "alignment": "unverified", "reconciliation_required": true, "review_flags": ["RF-01"]
+      "related_vow_ids": [],
+      "course_refs": [],
+      "alignment": "unverified",
+      "reconciliation_required": true,
+      "review_flags": [
+        "RF-01",
+        "RF-04",
+        "RF-05"
+      ]
     }
   ]
 }
