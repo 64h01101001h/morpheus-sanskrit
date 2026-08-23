@@ -51,7 +51,8 @@ Source: `data/ten_deeds.json`. Ungated, complete, and the entry point for most u
 - **Deed detail** — definition, illustration, the four branches unflattened, the four
   results (ripened, experience congruent, action congruent, environmental), and the
   positive counterpart with its own practice note.
-- **Observation.** Tap any deed to record `kept` / `strained` / `departed` / `unclear`.
+- **Observation.** Tap any deed to record the five-kind observation — `kept` / `exempt` /
+  `unclear` / `raised` / `discharging`. See `CLAUDE.md` rule 6.
   The deeds of mind especially — nothing outward happens with coveting or ill will, which
   is exactly why a person cannot see them in their own day without deliberately looking.
 - **The bridge.** Each deed carries an `under_vow` note saying what changes when the same
@@ -59,7 +60,26 @@ Source: `data/ten_deeds.json`. Ungated, complete, and the entry point for most u
 
 Non-goals here: any indication that this tier is preliminary.
 
-### 1.3 One-Day Vow loop — the app's engine
+### 1.3 Checkpoints — the day's rhythm
+
+The user chooses how many times a day to check in (**default six**) and at what times.
+Defaults anchor to the day's real structure — dawn, mid-morning, solar noon, mid-afternoon,
+dusk, before sleep — with dawn and solar noon computed rather than clock times.
+
+At each checkpoint one vow set is presented, with one or more of its items, and the user
+records the five-kind observation against them. **The app never fills one in, and completing
+a checkpoint means *you answered*, never *you did well*.**
+
+The rotation is implemented and tested in `tools/rotation.mjs`. It guarantees every held set
+is touched every day, gives spare slots to larger sets in proportion, cycles every item
+before repeating any, presents large sets as a short run rather than one item at a time, and
+is a pure function of the day index — no stored cursor, nothing to sync, nothing to leak.
+
+A fully ordained practitioner at six checkpoints sees every vow they hold — all 371 — inside
+about six weeks, while touching every set daily. See `GAMIFICATION.md` §5 for the measured
+cycle times.
+
+### 1.4 One-Day Vow loop — the app's engine
 
 This is the recurring feature. Someone holding nothing else can run this indefinitely,
 and it is the training ground for eventually taking something lifelong.
@@ -86,7 +106,7 @@ practitioner eats past the boundary believing they are inside it. One function,
 approximation of the traditional test, and the Settings screen says so rather than
 implying precision the calculation does not have.
 
-### 1.4 Vow Browser
+### 1.5 Vow Browser
 
 Every vow in the corpus as a record. Filterable by tier, by set, by "vows I hold."
 Search across Tibetan, ACIP, English, and Sanskrit.
@@ -104,7 +124,7 @@ Record layout:
 - Where a `review_flag` sits on a field, the field renders with the flag's question
   attached. A flagged value is shown with its uncertainty, never silently.
 
-### 1.5 Four-School Ontology screens
+### 1.6 Four-School Ontology screens
 
 Required on every tier. What *is* a vow?
 
@@ -122,7 +142,7 @@ Note that the ten deeds do **not** carry a four-school panel. The schools differ
 nature of a vow, not on the enumeration of the deeds. Adding one there would imply a
 divergence the sources do not draw.
 
-### 1.6 Downfall Analyzer
+### 1.7 Downfall Analyzer
 
 A situation goes in. Returns:
 1. Which of *your held* vows are in play
@@ -148,7 +168,7 @@ frame for that class of vow, and showing them would teach a category error.
 
 Nothing on this screen leaves the device.
 
-### 1.7 Karma Engine
+### 1.8 Karma Engine
 
 Source: `data/karma_engine.json`. Four frames, shared by every other screen:
 
@@ -161,7 +181,7 @@ Source: `data/karma_engine.json`. Four frames, shared by every other screen:
   twice. The field cuts both ways and both must be shown: the multiplier that makes a harm
   heavy makes a kindness heavy.
 
-### 1.8 Continuum
+### 1.9 Continuum
 
 Observations over time. A sequence of days, not a streak — each day shows what was held and
 what was recorded, with no aggregate, no longest run, no percentage, no heat map. The word
@@ -171,13 +191,13 @@ What this screen is really drawing is the question the four schools disagree abo
 persists from dawn to dawn, and whether it is one thing or a series. Do not let the visual
 design answer it.
 
-### 1.9 Vow Debate mode
+### 1.10 Vow Debate mode
 
 Reuses the Rigs Lam FSM. Vows are ideal debate material: tight definitions, formalized
 exceptions, clean counter-illustration structure. The Analyzer is already a debate —
 thesis, reason, pervasion — so the state table is the reusable part, not a second engine.
 
-### 1.10 Sources and the deviation register
+### 1.11 Sources and the deviation register
 
 Every root text, commentary, and folio the corpus cites. Plus the **deviation register**:
 every record with a `DEVIATION` marker, its justification and authority, listed openly.
@@ -186,7 +206,7 @@ The register also lists everything still `unverified`. That list is currently th
 corpus. It should shrink, and anyone should be able to see whether it is — which is why it
 is a screen and not a comment in a JSON file.
 
-### 1.11 Course Links
+### 1.12 Course Links
 
 Table mapping tier → ACI course numbers → external URL. Locked tiers surface this
 prominently as the legitimate path forward. ACI 7 is The Bodhisattva Vows; the rest of the
@@ -220,7 +240,9 @@ Build-time gates, both of which must run in CI:
 
 ## 3. Non-goals
 
-- No streaks, badges, or gamification of moral conduct. Explicitly out of scope.
+- Gamification of moral conduct. **Amended:** gamification of *study, accumulation and
+  attendance* is now in scope at full strength — see `GAMIFICATION.md`. What stays out is
+  any mechanic that scores, ranks or badges a person's conduct, and any counter that resets.
 - No social feed. No sharing of held vows or observations.
 - No AI-generated doctrinal content at runtime. All content is authored and cited.
 - The app does not determine that a downfall occurred.

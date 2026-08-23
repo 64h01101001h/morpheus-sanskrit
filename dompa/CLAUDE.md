@@ -4,7 +4,7 @@ Read this file first. It governs all work in this repository.
 
 ## What this is
 
-An iOS app holding the **complete vow corpus** of Indo-Tibetan Buddhism across six
+An iOS and Android app holding the **complete vow corpus** of Indo-Tibetan Buddhism across six
 source volumes, organized so that a person who has taken vows can (a) know exactly
 what they hold, (b) understand each vow to definition-level precision, and
 (c) run their daily life against it.
@@ -44,6 +44,7 @@ are native work in every stack anyway.
 | `PLATFORM.md` | stack decision, Tibetan rendering, fonts, astronomy, notification limits |
 | `OBSERVANCE.md` | how other traditions present contested boundaries; the record model; scrupulosity |
 | `STUDY.md` | offline search, the Tibetan calendar, memorisation, licensed text data |
+| `GAMIFICATION.md` | the game layer, the checkpoint chain, and the rotation |
 | `RESEARCH.md` | installable tooling survey |
 
 ## Legacy note
@@ -105,6 +106,17 @@ are native work in every stack anyway.
    refuse to display a bare instant. This is rule 3 enforced by the type system rather than
    by discipline — the KosherJava principle: there is no `getSofZmanShma()`, only
    `getSofZmanShmaGRA()` and `getSofZmanShmaMGA72Minutes()`. See `OBSERVANCE.md` §1.
+15. **Never build a level, rank, or badge that maps to spiritual attainment.** Not path,
+   not bhumi, not stages of realization. A false claim of spiritual attainment is the
+   fourth root branch of the one-day vow; an app that assigns a user a realization level,
+   and a user who then repeats it, has been walked straight into it. Levels may map to
+   study and to accumulated volume. Never to attainment. See `GAMIFICATION.md` §6.
+16. **Nothing zeroes.** Damage is repaired, never reset — for vows, for chains, for any
+   counter the app displays. This is what the texts describe, and it is also what stops a
+   progress display from punishing the honest disclosure the record depends on.
+17. **No mechanic compares one person's conduct to another's.** Cooperative accumulation
+   toward a shared target is traditional and fine. A leaderboard of who kept their vows is
+   the one mechanic that is both strongly motivating and clearly harmful.
 
 ### On rule 6 — observation, not violation
 
@@ -130,10 +142,13 @@ mechanism a streak counter inverts.
 Nothing here is ever entered by the app. That is rule 5 restated at the data layer.
 
 Most of a practising life is `kept`, and the app should look like that. If the interface
-makes `departed` the visually loud state, it has inverted the thesis: the vow's whole
-claim is that it generates continuously, including through every hour nobody was watching.
+makes `raised` or `discharging` the visually loud state, it has inverted the thesis: the
+vow's whole claim is that it generates continuously, including through every hour nobody was
+watching.
 
-Do not aggregate these into a score. Rule: no streaks, no percentages, no badges.
+**Never aggregate observations into a score.** This is the one place the gamification layer
+does not reach: chains count *checkpoints answered*, never *observations that came out well*.
+See `GAMIFICATION.md` §1 for where the line falls.
 
 ### On rule 7 — the ground floor
 
@@ -165,6 +180,7 @@ rendered as a prompt, a nag, or a locked preview.
 | `data/ten_deeds.json` | Ten non-virtues + ten virtues, both standpoints, four branches, four results | no | authored, 10/10 |
 | `data/one_day_eight_branches.json` | The eight branches | no | authored, 8/8 |
 | `data/karma_engine.json` | Four branches of a deed; **four binding factors**; four forces; weight factors and the field | no | authored, 4 frames |
+| `data/courses.json` | ACI course number to tier mapping | no | ACI 7 confirmed; the rest are empty slots |
 | `data/vow.schema.json` | Record shape for vow-set documents | — | covers vow sets; ten-deeds and karma-engine schemas are a Phase 1 gap, structurally checked meanwhile |
 
 Everything above ships `alignment: "unverified"` and is capped accordingly. See §HGM lock.
@@ -239,13 +255,14 @@ Requirements on it:
 - Cognition Classifier → not needed here; do not import
 - ACIP transliteration + pronunciation rendering → import as-is
 
-### Build gates — all four, in CI
+### Build gates — all five, in CI
 
 ```
 node tools/validate.mjs                                     # schema + corpus invariants
 python3 tools/check_tibetan.py                              # Tibetan says what the ACIP says
 python3 tools/check_shaping.py --font <ship font> --stress  # the ship font can draw it
 python3 tools/build_search_index.py --selftest              # every script is findable
+node tools/rotation.mjs --selftest                          # every set touched, every item cycles
 ```
 
 Each converts a rule someone is supposed to remember into one the build enforces. That is the
@@ -274,8 +291,9 @@ Phase 4 — gated monastic/tantric tiers, course link table, debate mode.
 ## Review flags
 
 `review_flags` mark places where a commentary check is owed. **They are cleared by reading,
-never by reasoning.** Currently open: RF-01, RF-02, RF-03, RF-10, RF-11, RF-12, RF-20,
-RF-21, RF-22 — see the corpus files. A flag with `blocks_render: true` means the field
+never by reasoning.** Fifteen currently open: RF-01 to RF-06 (the eight branches, the vow
+day's boundaries), RF-10 to RF-12 (the ten deeds), RF-20 to RF-22 (the karma engine),
+RF-30 (course mapping), RF-40 (merit multipliers) — see the corpus files. A flag with `blocks_render: true` means the field
 renders with its question attached, never as a bare value.
 
 ## Privacy and threat model
@@ -299,9 +317,24 @@ notifications, backup, or export. Headlines that change implementation:
   materialised by a passphrase rather than hidden. A coerced user saying "it's a calendar
   app" is then telling the truth, which survives interrogation in a way a decoy does not.
 
+## Gamification — scope amended
+
+Gamification of **study, accumulation and attendance** is in scope, at full strength, and
+`GAMIFICATION.md` is the design. Gamification of **moral conduct** stays out. That line —
+not the presence or absence of game mechanics — is what rules 15 to 17 protect.
+
+The operative distinction: gamify what a person *did*. Never gamify what a person *is*.
+"12,400 of 100,000 prostrations" is a fact. "Level 7 practitioner" is a claim about a person.
+
+The checkpoint chain replaces the streak: a missed day leaves it **damaged, holding its
+length**, and applying the four forces **restores** it. Doctrinally exact, and it inverts the
+mechanism the research objects to — repair is the only route back, so honesty about a miss
+increases what you keep.
+
 ## What not to build
 
-Streaks, badges, or any aggregate over days. A social feed. Sharing of held vows. A teacher
+A level or rank that implies attainment. A leaderboard of conduct. Any counter that resets to
+zero. A social feed. Sharing of held vows. A teacher
 dashboard, ever. A "confess" button. Notifications that fire at a boundary to tell someone
 they are late. Any server that receives observation data. Runtime AI generation of
 doctrinal content — or runtime AI reading of it, per rule 10. A decoy vault. Biometrics as
