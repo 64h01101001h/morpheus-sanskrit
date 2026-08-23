@@ -460,6 +460,125 @@
         "RF-22",
         "RF-40"
       ]
+    },
+    {
+      "id": "tundruk_six_sessions",
+      "names": {
+        "english": "the six sessions",
+        "tibetan": null,
+        "acip": null,
+        "pronunciation": "tundruk",
+        "sanskrit": null,
+        "hgm_locked": true,
+        "deviation": null
+      },
+      "purpose": "HGM's own instruction for how often to check. This is the source of the app's six-checkpoint day — it is not a product decision.",
+      "quotation": "In the highest levels of tantra you do this thing six times a day called tundruk, you must check six times a day.",
+      "applies_to": [
+        "tantric vows"
+      ],
+      "note": "Two things follow that the app must get right. It is a tantric practice, so a user holding no tantric vows is adopting the rhythm rather than fulfilling an obligation, and the copy should say so rather than implying they are under a commitment they have not taken. And six is HGM's number: it is the default, and it is what the rotation in tools/rotation.mjs is built around, but the app still lets the user choose their own count and times.",
+      "sources": [
+        {
+          "work": "THE VOWS",
+          "acip": null,
+          "author": "Geshe Michael Roach; Lobsang Chunzin",
+          "role": "root",
+          "folio": "page 16",
+          "excerpt_tibetan": null,
+          "excerpt_english": "...you do this thing six times a day called tundruk, you must check six times a day."
+        }
+      ],
+      "gated": false,
+      "alignment": "matches_hgm",
+      "review_flags": [
+        "RF-53"
+      ]
+    },
+    {
+      "id": "concentric_circle_theory",
+      "names": {
+        "english": "the concentric circle theory",
+        "tibetan": null,
+        "acip": null,
+        "pronunciation": null,
+        "sanskrit": null,
+        "hgm_locked": true,
+        "deviation": null
+      },
+      "purpose": "The review method itself — how to actually check at a checkpoint. This is the specification for the checkpoint screen, taken from the source rather than designed.",
+      "method": "Free associate backwards from the centre until you hit something. Start at the full act; if that did not happen, step outward to the next ring, and keep stepping out. The rings are ordered by nearness to the act, and the outermost ones are the ones that actually occur in an ordinary day.",
+      "worked_example_rings": [
+        {
+          "ring": 1,
+          "label": "Adultery",
+          "note": "the centre — the complete act"
+        },
+        {
+          "ring": 2,
+          "label": "Touching them"
+        },
+        {
+          "ring": 3,
+          "label": "Sitting alone with them"
+        },
+        {
+          "ring": 4,
+          "label": "Looking or staying close to them"
+        },
+        {
+          "ring": 5,
+          "label": "Talking more than appropriate"
+        },
+        {
+          "ring": 6,
+          "label": "Looking at someone else's wife"
+        },
+        {
+          "ring": 7,
+          "label": "Looking at sexy ads",
+          "note": "the outermost ring"
+        }
+      ],
+      "principle": "For a monk, we try never to break the outside one and then you've got no problem not breaking the inside one. If you never look at an advertisement of a printed lady, you'll never go further than that.",
+      "checkpoint_structure": [
+        {
+          "field": "positive",
+          "prompt": "What did I do? Free associate backwards until you hit something.",
+          "example": "Did I protect life? No. Did I offer any carrot juice in the last 24 hours? No. How about 48 hours? There was that one thing that I did.",
+          "note": "The positive comes first. This is the doctrinal warrant for an app that records keeping rather than only breaking."
+        },
+        {
+          "field": "negative",
+          "prompt": "Anything that hurt someone — including you.",
+          "example": "Didn't get enough sleep last night; ate more ice-cream than I comfortably could.",
+          "note": "Anything you did to hurt yourself counts. You are one of the sentient beings in the universe. You're supposed to take care of yourself too. The app must not treat self-harm as outside the scope of a moral review, and must not treat it as heavier than it is either."
+        },
+        {
+          "field": "to_do",
+          "prompt": "One very specific small thing you can do in the next 24 to 48 hours.",
+          "example": "Go to bed on time tonight. Clean the shelves in the bathroom because roaches can get in there and get killed when I leave my coffee cup in there.",
+          "note": "Get down to that kind of morality. Small and specific, and time-boxed to 24-48 hours — which is also exactly the short honest resolve the four forces want, rather than a resolve for life that will not hold."
+        }
+      ],
+      "applies_to": [
+        "all vow classes",
+        "the checkpoint screen"
+      ],
+      "sources": [
+        {
+          "work": "THE VOWS",
+          "acip": null,
+          "author": "Geshe Michael Roach; Lobsang Chunzin",
+          "role": "root",
+          "folio": "pages 15-16",
+          "excerpt_tibetan": null,
+          "excerpt_english": "In monastic vows it's called the concentric circle theory."
+        }
+      ],
+      "gated": false,
+      "alignment": "matches_hgm",
+      "review_flags": []
     }
   ],
   "review_flags": [
@@ -518,6 +637,23 @@
       "status": "open",
       "resolution": null,
       "blocks_render": true
+    },
+    {
+      "id": "RF-53",
+      "question": "Tundruk is presented in the source as a practice of the highest levels of tantra. Should the six-session rhythm be offered to users holding no tantric vows at all, and if so how should the app frame it so that it is an adopted rhythm rather than an implied commitment?",
+      "applies_to": [
+        "tundruk_six_sessions"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "Offer it to everyone as a rhythm, framed plainly as borrowed rather than binding.",
+          "attributed_to": null,
+          "note": "What the app currently assumes, because the checkpoint feature was specified before the source was read. Worth confirming rather than leaving as an accident of build order."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": false
     }
   ]
 }

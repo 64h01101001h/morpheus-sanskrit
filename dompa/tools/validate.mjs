@@ -167,9 +167,14 @@ function corpusChecks(docs) {
           warnings.push(`${at}: link "${link}" does not resolve — expected once that tier is authored`)
     }
 
-    for (const f of doc.review_flags ?? [])
-      if (f.status === 'open' && !referenced.has(f.id))
-        errors.push(`${name}: ${f.id} is open but no record carries it — a flag nobody sees is not a flag`)
+    // A document with records must attach its open flags to one, or nobody sees them.
+    // A reference document with no records carries its flags at document level, which is
+    // legitimate — hgm_source.json is about the source itself, not about any one vow.
+    if (records(doc).length) {
+      for (const f of doc.review_flags ?? [])
+        if (f.status === 'open' && !referenced.has(f.id))
+          errors.push(`${name}: ${f.id} is open but no record carries it — a flag nobody sees is not a flag`)
+    }
 
     const text = JSON.stringify(doc)
     for (const pattern of BANNED_IN_CONTENT)
@@ -188,9 +193,31 @@ const vowSchema = JSON.parse(readFileSync(join(dataDir, 'vow.schema.json'), 'utf
 const errors = []
 let schemaChecked = 0
 for (const { name, doc } of docs) {
-  if (!doc.vows) continue                                   // vow-set documents only
+  // An index document carries printed text and numbering only — no definitions, no four
+  // branches, no schools. Holding it to the vow-set schema would demand fields the source
+  // does not give, which is how corpora get invented content. It gets its own check below.
+  if (!doc.vows || doc.doc_kind === 'vow_index') continue
   errors.push(...validate(doc, vowSchema, vowSchema, name))
   schemaChecked++
+}
+
+// --- index documents: the master sequence must be complete and unique -------
+let indexed = 0
+for (const { name, doc } of docs) {
+  if (doc.doc_kind !== 'vow_index') continue
+  const masters = doc.vows.map((v) => v.master)
+  const expected = doc.count ?? masters.length
+  const seen = new Set()
+  for (const m of masters) {
+    if (typeof m !== 'number') errors.push(`${name}: a row has no master number`)
+    else if (seen.has(m)) errors.push(`${name}: master ${m} appears more than once`)
+    seen.add(m)
+  }
+  for (let m = 1; m <= expected; m++)
+    if (!seen.has(m)) errors.push(`${name}: master ${m} is missing from the sequence`)
+  for (const v of doc.vows)
+    if (!v.text || v.text.length < 3) errors.push(`${name}: master ${v.master} has no text`)
+  indexed += masters.length
 }
 
 const { errors: cErrors, warnings } = corpusChecks(docs)
@@ -207,6 +234,7 @@ const unverified = all.filter((r) => r.alignment === 'unverified').length
 const openFlags = docs.flatMap(({ doc }) => doc.review_flags ?? []).filter((f) => f.status === 'open').length
 
 console.log(`OK — ${docs.length} corpus file(s), ${all.length} record(s); ${schemaChecked} schema-validated.`)
+if (indexed) console.log(`     ${indexed} indexed vow(s), master sequence complete and unique.`)
 console.log(`     ${unverified} unverified against HGM, ${openFlags} review flag(s) open.`)
 if (warnings.length) {
   console.log(`     ${warnings.length} unresolved link(s) to tiers not yet authored:`)

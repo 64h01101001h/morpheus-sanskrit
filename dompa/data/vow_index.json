@@ -1,0 +1,1201 @@
+{
+  "set_id": "vow_index",
+  "doc_kind": "vow_index",
+  "set_name_english": "The 147 vows — the complete master sequence",
+  "source": "hgm_source",
+  "count": 147,
+  "gated": false,
+  "_authoring_note": "Transcribed verbatim from photographs of the HGM booklet supplied by Adam. This is an INDEX, not the full vow records: it carries the printed text, the master number and the section numbering, and nothing else. Definition, illustration, the four branches, exceptions and the four-school panel are absent rather than null-filled, because the booklet does not give them and rule 3 forbids supplying them. Those fields get added per vow as they are studied, and each will carry its own alignment. The text itself is matches_hgm — it was read off the page.",
+  "alignment": "matches_hgm",
+  "hgm_ref": "THE VOWS, Version 10 / 11-24-07 — master numbers 1-147",
+  "parent_vows": {
+    "1": "Praising yourself, and criticizing others, out of attachment to gain or honor",
+    "2": "Failing to give Dharma and material assistance, due to feelings of possessiveness",
+    "3": "Failing to accept someone's apology, and striking another",
+    "4": "Giving up the greater way, and teaching false dharma",
+    "5": "Stealing what belongs to the Jewels",
+    "6": "Giving up the highest Dharma by discounting the scriptural collections of the three ways",
+    "7": "Taking away the golden robes, and the rest, and removing someone from the status of an ordained person",
+    "8": "Committing the immediate misdeed of killing your father, killing your mother, killing an enemy destroyer, creating a schism in the Sangha, or drawing blood from a Buddha",
+    "10": "Destroying towns and such (cities, whole areas, entire countries)"
+  },
+  "review_flags": [],
+  "vows": [
+    {
+      "id": "hgm_001",
+      "master": 1,
+      "section_number": 1,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Not seeking refuge in worldly objects and deities once you have taken refuge in the Buddha"
+    },
+    {
+      "id": "hgm_002",
+      "master": 2,
+      "section_number": 2,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Not harming any living being once you have taken refuge in the Dharma"
+    },
+    {
+      "id": "hgm_003",
+      "master": 3,
+      "section_number": 3,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Not associating closely with people who do not believe in the path once you have taken refuge in the Sangha"
+    },
+    {
+      "id": "hgm_004",
+      "master": 4,
+      "section_number": 4,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Considering any representation of the Buddha, regardless of the quality of the artistry or material, as though it were the Buddha himself, once you have taken refuge in the Buddha"
+    },
+    {
+      "id": "hgm_005",
+      "master": 5,
+      "section_number": 5,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Considering any written material at all, from a single letter on up, as though it were the Dharma itself, once you have taken refuge in the Dharma"
+    },
+    {
+      "id": "hgm_006",
+      "master": 6,
+      "section_number": 6,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Considering even a single scrap of the saffron robe as though it were the Sangha itself, once you have taken refuge in the Sangha"
+    },
+    {
+      "id": "hgm_007",
+      "master": 7,
+      "section_number": 7,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Going for refuge over and over again, by calling to mind the good qualities of the refuge objects"
+    },
+    {
+      "id": "hgm_008",
+      "master": 8,
+      "section_number": 8,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "In remembrance of their kindness, offering the first part of any food or drink to the refuge objects"
+    },
+    {
+      "id": "hgm_009",
+      "master": 9,
+      "section_number": 9,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Encouraging others to take refuge"
+    },
+    {
+      "id": "hgm_010",
+      "master": 10,
+      "section_number": 10,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Taking refuge three times each day, and three times each night, by bringing to mind the benefits of doing so"
+    },
+    {
+      "id": "hgm_011",
+      "master": 11,
+      "section_number": 11,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Putting all your trust in the objects of refuge, during any activity you may undertake at all"
+    },
+    {
+      "id": "hgm_012",
+      "master": 12,
+      "section_number": 12,
+      "parent_section": null,
+      "group": "I. THE REFUGE COMMITMENTS",
+      "text": "Not giving up the Three Jewels, even if it should cost you your life, and in every situation from that on down to doing so in jest"
+    },
+    {
+      "id": "hgm_013",
+      "master": 13,
+      "section_number": 1,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Body",
+      "text": "Killing"
+    },
+    {
+      "id": "hgm_014",
+      "master": 14,
+      "section_number": 2,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Body",
+      "text": "Stealing"
+    },
+    {
+      "id": "hgm_015",
+      "master": 15,
+      "section_number": 3,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Body",
+      "text": "Sexual misconduct"
+    },
+    {
+      "id": "hgm_016",
+      "master": 16,
+      "section_number": 4,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Speech",
+      "text": "Lying"
+    },
+    {
+      "id": "hgm_017",
+      "master": 17,
+      "section_number": 5,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Speech",
+      "text": "Divisive talk"
+    },
+    {
+      "id": "hgm_018",
+      "master": 18,
+      "section_number": 6,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Speech",
+      "text": "Harsh words"
+    },
+    {
+      "id": "hgm_019",
+      "master": 19,
+      "section_number": 7,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Speech",
+      "text": "Useless talk"
+    },
+    {
+      "id": "hgm_020",
+      "master": 20,
+      "section_number": 8,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Mind",
+      "text": "Craving"
+    },
+    {
+      "id": "hgm_021",
+      "master": 21,
+      "section_number": 9,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Mind",
+      "text": "Ill-will"
+    },
+    {
+      "id": "hgm_022",
+      "master": 22,
+      "section_number": 10,
+      "parent_section": null,
+      "group": "II. THE VOWS OF FREEDOM — Refraining from Deeds of Mind",
+      "text": "Wrong views"
+    },
+    {
+      "id": "hgm_023",
+      "master": 23,
+      "section_number": 1,
+      "parent_section": 1,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Praising yourself, out of attachment to gain or honor"
+    },
+    {
+      "id": "hgm_024",
+      "master": 24,
+      "section_number": 2,
+      "parent_section": 1,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Criticizing others, out of attachment to gain or honor"
+    },
+    {
+      "id": "hgm_025",
+      "master": 25,
+      "section_number": 3,
+      "parent_section": 2,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Failing to give Dharma, due to feelings of possessiveness"
+    },
+    {
+      "id": "hgm_026",
+      "master": 26,
+      "section_number": 4,
+      "parent_section": 2,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Failing to give material assistance, due to feelings of possessiveness"
+    },
+    {
+      "id": "hgm_027",
+      "master": 27,
+      "section_number": 5,
+      "parent_section": 3,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Failing to accept someone's apology"
+    },
+    {
+      "id": "hgm_028",
+      "master": 28,
+      "section_number": 6,
+      "parent_section": 3,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Striking another"
+    },
+    {
+      "id": "hgm_029",
+      "master": 29,
+      "section_number": 7,
+      "parent_section": 4,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Giving up the greater way"
+    },
+    {
+      "id": "hgm_030",
+      "master": 30,
+      "section_number": 8,
+      "parent_section": 4,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Teaching false Dharma"
+    },
+    {
+      "id": "hgm_031",
+      "master": 31,
+      "section_number": 9,
+      "parent_section": 5,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Stealing what belongs to the Buddha Jewel"
+    },
+    {
+      "id": "hgm_032",
+      "master": 32,
+      "section_number": 10,
+      "parent_section": 5,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Stealing what belongs to the Dharma Jewel"
+    },
+    {
+      "id": "hgm_033",
+      "master": 33,
+      "section_number": 11,
+      "parent_section": 5,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Stealing what belongs to the Sangha Jewel"
+    },
+    {
+      "id": "hgm_034",
+      "master": 34,
+      "section_number": 12,
+      "parent_section": 6,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Giving up the highest Dharma by discounting the scriptural collections of the way of listeners"
+    },
+    {
+      "id": "hgm_035",
+      "master": 35,
+      "section_number": 13,
+      "parent_section": 6,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Giving up the highest Dharma by discounting the scriptural collections of the way of self-made buddhas"
+    },
+    {
+      "id": "hgm_036",
+      "master": 36,
+      "section_number": 14,
+      "parent_section": 6,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Giving up the highest Dharma by discounting the scriptural collections of the greater way"
+    },
+    {
+      "id": "hgm_037",
+      "master": 37,
+      "section_number": 15,
+      "parent_section": 7,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Taking away the golden robes, beating, or incarcerating an ordained person"
+    },
+    {
+      "id": "hgm_038",
+      "master": 38,
+      "section_number": 16,
+      "parent_section": 7,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Removing someone from the status of an ordained person"
+    },
+    {
+      "id": "hgm_039",
+      "master": 39,
+      "section_number": 17,
+      "parent_section": 8,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Committing the immediate misdeed of killing your father"
+    },
+    {
+      "id": "hgm_040",
+      "master": 40,
+      "section_number": 18,
+      "parent_section": 8,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Committing the immediate misdeed of killing your mother"
+    },
+    {
+      "id": "hgm_041",
+      "master": 41,
+      "section_number": 19,
+      "parent_section": 8,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Committing the immediate misdeed of killing an enemy destroyer"
+    },
+    {
+      "id": "hgm_042",
+      "master": 42,
+      "section_number": 20,
+      "parent_section": 8,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Committing the immediate misdeed of creating a schism in the Sangha"
+    },
+    {
+      "id": "hgm_043",
+      "master": 43,
+      "section_number": 21,
+      "parent_section": 8,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Committing the immediate misdeed of drawing blood from a Buddha with evil intent"
+    },
+    {
+      "id": "hgm_044",
+      "master": 44,
+      "section_number": 9,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Holding wrong views, especially by denying the laws of karma and the existence of past and future lives"
+    },
+    {
+      "id": "hgm_045",
+      "master": 45,
+      "section_number": 22,
+      "parent_section": 10,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Destroying towns"
+    },
+    {
+      "id": "hgm_046",
+      "master": 46,
+      "section_number": 23,
+      "parent_section": 10,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Destroying cities"
+    },
+    {
+      "id": "hgm_047",
+      "master": 47,
+      "section_number": 24,
+      "parent_section": 10,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Destroying whole areas"
+    },
+    {
+      "id": "hgm_048",
+      "master": 48,
+      "section_number": 25,
+      "parent_section": 10,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Destroying entire countries"
+    },
+    {
+      "id": "hgm_049",
+      "master": 49,
+      "section_number": 11,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Teaching emptiness to a person who is not yet mentally prepared"
+    },
+    {
+      "id": "hgm_050",
+      "master": 50,
+      "section_number": 12,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Causing a person to turn back from total enlightenment"
+    },
+    {
+      "id": "hgm_051",
+      "master": 51,
+      "section_number": 13,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Causing a person to give up the morality of freedom"
+    },
+    {
+      "id": "hgm_052",
+      "master": 52,
+      "section_number": 14,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Holding that a person cannot eliminate desire and the rest by following the way of the learner"
+    },
+    {
+      "id": "hgm_053",
+      "master": 53,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Criticizing someone else due to one's desire for the adulation of others (NOTE: subsumed by #1)"
+    },
+    {
+      "id": "hgm_054",
+      "master": 54,
+      "section_number": 15,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Professing the complete opposite by saying you have seen emptiness directly when you have not"
+    },
+    {
+      "id": "hgm_055",
+      "master": 55,
+      "section_number": 16,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Accepting what belongs to the Jewels, to the Sangha, or to an individual monk when someone presents it to you"
+    },
+    {
+      "id": "hgm_056",
+      "master": 56,
+      "section_number": 17,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Rejecting the practice of quietude, and giving the possessions of meditators to those whose practice is recitation"
+    },
+    {
+      "id": "hgm_057",
+      "master": 57,
+      "section_number": 18,
+      "parent_section": null,
+      "group": "III. THE VOWS OF THE BODHISATTVA — A. Root Downfalls",
+      "text": "Discarding the wish for enlightenment"
+    },
+    {
+      "id": "hgm_058",
+      "master": 58,
+      "section_number": 1,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of giving",
+      "text": "Failing to make offerings to the Jewels through the three doors of expression"
+    },
+    {
+      "id": "hgm_059",
+      "master": 59,
+      "section_number": 2,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of giving",
+      "text": "Allowing thoughts of desire to go on"
+    },
+    {
+      "id": "hgm_060",
+      "master": 60,
+      "section_number": 3,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of giving",
+      "text": "Failing to pay respect to one's elders, those who have taken the precepts of the bodhisattva before you"
+    },
+    {
+      "id": "hgm_061",
+      "master": 61,
+      "section_number": 4,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of giving",
+      "text": "Failing to answer questions, out of anger or laziness"
+    },
+    {
+      "id": "hgm_062",
+      "master": 62,
+      "section_number": 5,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of giving",
+      "text": "Failing to accept an invitation, out of pride, or a wish to hurt someone, anger or laziness"
+    },
+    {
+      "id": "hgm_063",
+      "master": 63,
+      "section_number": 6,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of giving",
+      "text": "Failing to accept gold or silver or any other kind of material wealth that a sponsor has tried to offer to you, out of a desire to hurt them, or out of anger or laziness"
+    },
+    {
+      "id": "hgm_064",
+      "master": 64,
+      "section_number": 7,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of giving",
+      "text": "Failing to give Dharma to those who wish it, out of a desire to hurt them, or out of anger or envy or laziness"
+    },
+    {
+      "id": "hgm_065",
+      "master": 65,
+      "section_number": 8,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Rejecting persons with sullied morality, out of feelings of wanting to hurt them, or out of anger or laziness"
+    },
+    {
+      "id": "hgm_066",
+      "master": 66,
+      "section_number": 9,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Failing to follow the rules of the teachings on discipline which lead other persons to develop faith"
+    },
+    {
+      "id": "hgm_067",
+      "master": 67,
+      "section_number": 10,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Performing deeds which are only of lesser benefit for all living beings"
+    },
+    {
+      "id": "hgm_068",
+      "master": 68,
+      "section_number": 11,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Failing to break a rule out of compassion [There are extraordinary requirements for those who should undertake these kinds of actions, and these must be studied seriously from a qualified Lama before one attempts them.]"
+    },
+    {
+      "id": "hgm_069",
+      "master": 69,
+      "section_number": 12,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Taking up wrong livelihood of trying to obtain things through pretending"
+    },
+    {
+      "id": "hgm_070",
+      "master": 70,
+      "section_number": 13,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Taking up wrong livelihood of trying to obtain things through flattering"
+    },
+    {
+      "id": "hgm_071",
+      "master": 71,
+      "section_number": 14,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Taking up wrong livelihood of trying to obtain things through hinting"
+    },
+    {
+      "id": "hgm_072",
+      "master": 72,
+      "section_number": 15,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Taking up wrong livelihood of trying to obtain things through forcing"
+    },
+    {
+      "id": "hgm_073",
+      "master": 73,
+      "section_number": 16,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Taking up wrong livelihood of trying to obtain things through baiting"
+    },
+    {
+      "id": "hgm_074",
+      "master": 74,
+      "section_number": 13,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Forgetting yourself and acting wild, or getting others to act wild, and so on"
+    },
+    {
+      "id": "hgm_075",
+      "master": 75,
+      "section_number": 14,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Thinking that you only have to travel through the circle of suffering life"
+    },
+    {
+      "id": "hgm_076",
+      "master": 76,
+      "section_number": 15,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Failing to put a stop to rumors about yourself"
+    },
+    {
+      "id": "hgm_077",
+      "master": 77,
+      "section_number": 16,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of morality",
+      "text": "Failing to correct someone when it must be done in a negative way"
+    },
+    {
+      "id": "hgm_078",
+      "master": 78,
+      "section_number": 21,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of patience",
+      "text": "Losing the four points of the practice of virtue by responding to scolding with scolding"
+    },
+    {
+      "id": "hgm_079",
+      "master": 79,
+      "section_number": 22,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of patience",
+      "text": "Losing the four points of the practice of virtue by responding to anger with anger"
+    },
+    {
+      "id": "hgm_080",
+      "master": 80,
+      "section_number": 23,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of patience",
+      "text": "Losing the four points of the practice of virtue by responding to being beaten by beating"
+    },
+    {
+      "id": "hgm_081",
+      "master": 81,
+      "section_number": 24,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of patience",
+      "text": "Losing the four points of the practice of virtue by responding to being criticized by criticizing"
+    },
+    {
+      "id": "hgm_082",
+      "master": 82,
+      "section_number": 18,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of patience",
+      "text": "Simply ignoring those who are angry at you by failing to explain yourself to them in an appropriate manner out of a desire to hurt them, or pride, or laziness"
+    },
+    {
+      "id": "hgm_083",
+      "master": 83,
+      "section_number": 19,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of patience",
+      "text": "Refusing to forgive another person when they apologize for doing something wrong to you, out of a desire to hurt them, thoughts of malice, or simply because you don't feel like it"
+    },
+    {
+      "id": "hgm_084",
+      "master": 84,
+      "section_number": 20,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of patience",
+      "text": "Allowing thoughts of anger to go on"
+    },
+    {
+      "id": "hgm_085",
+      "master": 85,
+      "section_number": 21,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of joyful effort",
+      "text": "Collecting a group of disciples out of a desire to have others pay honor to you, serve you, or make material offerings to you"
+    },
+    {
+      "id": "hgm_086",
+      "master": 86,
+      "section_number": 22,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of joyful effort",
+      "text": "Failing to dispel your laziness and the like"
+    },
+    {
+      "id": "hgm_087",
+      "master": 87,
+      "section_number": 23,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of joyful effort",
+      "text": "Spending time with busy talk because you enjoy it"
+    },
+    {
+      "id": "hgm_088",
+      "master": 88,
+      "section_number": 24,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of meditation",
+      "text": "Failing to seek the meaning of meditative concentration, out of a desire to hurt someone or laziness"
+    },
+    {
+      "id": "hgm_089",
+      "master": 89,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of meditation",
+      "text": "Failing to purge yourself of the meditation obstacle of the pair of restless desire and missing something or someone"
+    },
+    {
+      "id": "hgm_090",
+      "master": 90,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of meditation",
+      "text": "Failing to purge yourself of the meditation obstacle of feelings of malice about someone"
+    },
+    {
+      "id": "hgm_091",
+      "master": 91,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of meditation",
+      "text": "Failing to purge yourself of the meditation obstacle of the pair of drowsiness and mental dullness"
+    },
+    {
+      "id": "hgm_092",
+      "master": 92,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of meditation",
+      "text": "Failing to purge yourself of the meditation obstacle of attraction to objects of the senses"
+    },
+    {
+      "id": "hgm_093",
+      "master": 93,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of meditation",
+      "text": "Failing to purge yourself of the meditation obstacle of unresolved doubts"
+    },
+    {
+      "id": "hgm_094",
+      "master": 94,
+      "section_number": 26,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of meditation",
+      "text": "Considering the pleasant sensation of meditation to be an important personal attainment"
+    },
+    {
+      "id": "hgm_095",
+      "master": 95,
+      "section_number": 27,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Rejecting the way of the listeners"
+    },
+    {
+      "id": "hgm_096",
+      "master": 96,
+      "section_number": 28,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Making efforts in the scriptural collection of the listeners, when you have an opportunity to exert yourself in the scriptural collection of the bodhisattvas"
+    },
+    {
+      "id": "hgm_097",
+      "master": 97,
+      "section_number": 29,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Making efforts in non-Buddhist texts where no efforts should be made"
+    },
+    {
+      "id": "hgm_098",
+      "master": 98,
+      "section_number": 30,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Being attracted to non-Buddhist texts, even in a case where one must make efforts"
+    },
+    {
+      "id": "hgm_099",
+      "master": 99,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Rejecting the greater way by discounting any part of the scriptural collection of the bodhisattvas by saying, \"This part is not good\""
+    },
+    {
+      "id": "hgm_100",
+      "master": 100,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Rejecting the greater way by discounting any part of the scriptural collection of the bodhisattvas by saying, \"The composition at this point is inferior\""
+    },
+    {
+      "id": "hgm_101",
+      "master": 101,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Rejecting the greater way by discounting any part of the scriptural collection of the bodhisattvas by saying, \"The author of this part was not the best\""
+    },
+    {
+      "id": "hgm_102",
+      "master": 102,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Rejecting the greater way by discounting any part of the scriptural collection of the bodhisattvas by saying, \"This part won't contribute to the welfare of living beings\""
+    },
+    {
+      "id": "hgm_103",
+      "master": 103,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Praising oneself out of pride or anger"
+    },
+    {
+      "id": "hgm_104",
+      "master": 104,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Criticizing others out of pride or anger"
+    },
+    {
+      "id": "hgm_105",
+      "master": 105,
+      "section_number": 33,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Not going to hear the Dharma out of pride or laziness"
+    },
+    {
+      "id": "hgm_106",
+      "master": 106,
+      "section_number": 34,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the perfection of wisdom",
+      "text": "Focusing on the vessel and the letters, by focusing on the teacher and not the teaching"
+    },
+    {
+      "id": "hgm_107",
+      "master": 107,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is just undertaking a particular task, out of anger or laziness"
+    },
+    {
+      "id": "hgm_108",
+      "master": 108,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is trying to get somewhere, out of anger or laziness"
+    },
+    {
+      "id": "hgm_109",
+      "master": 109,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is trying to learn a language, out of anger or laziness"
+    },
+    {
+      "id": "hgm_110",
+      "master": 110,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is trying to learn a skill (as long as it is not something harmful), out of anger or laziness"
+    },
+    {
+      "id": "hgm_111",
+      "master": 111,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is trying to protect their belongings, out of anger or laziness"
+    },
+    {
+      "id": "hgm_112",
+      "master": 112,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is trying to fix a split between people, out of anger or laziness"
+    },
+    {
+      "id": "hgm_113",
+      "master": 113,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is planning a virtuous event of some kind, out of anger or laziness"
+    },
+    {
+      "id": "hgm_114",
+      "master": 114,
+      "section_number": null,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to assist someone in need who is undertaking some more general virtue, out of anger or laziness"
+    },
+    {
+      "id": "hgm_115",
+      "master": 115,
+      "section_number": 36,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to serve the sick, out of anger or laziness"
+    },
+    {
+      "id": "hgm_116",
+      "master": 116,
+      "section_number": 37,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to make some attempt to remove the suffering of those who are blind, deaf, handicapped, weary from travelling, tormented by any of the five mental obstacles, haunted by thoughts such as malice toward someone, or suffering from defeat at the hands of someone else"
+    },
+    {
+      "id": "hgm_117",
+      "master": 117,
+      "section_number": 38,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to give good reasons to those who are acting in a dangerous way, out of anger or laziness"
+    },
+    {
+      "id": "hgm_118",
+      "master": 118,
+      "section_number": 39,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to repay someone who has helped you, by helping them back, out of a desire to hurt someone or out of laziness"
+    },
+    {
+      "id": "hgm_119",
+      "master": 119,
+      "section_number": 40,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to dispel another person's grief, out of a desire to hurt someone or out of laziness"
+    },
+    {
+      "id": "hgm_120",
+      "master": 120,
+      "section_number": 41,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to give money or other material things to someone who wants them, out of a desire to hurt someone or out of laziness"
+    },
+    {
+      "id": "hgm_121",
+      "master": 121,
+      "section_number": 42,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to fill the needs of your circle of disciples, out of a desire to hurt someone or out of laziness"
+    },
+    {
+      "id": "hgm_122",
+      "master": 122,
+      "section_number": 43,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to get along with someone, out of a desire to hurt someone or out of laziness"
+    },
+    {
+      "id": "hgm_123",
+      "master": 123,
+      "section_number": 44,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to praise someone's good qualities, out of a desire to hurt someone or out of laziness"
+    },
+    {
+      "id": "hgm_124",
+      "master": 124,
+      "section_number": 45,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to cut someone off when the time has come to do so, out of mental afflictions or laziness"
+    },
+    {
+      "id": "hgm_125",
+      "master": 125,
+      "section_number": 46,
+      "parent_section": null,
+      "group": "III.B Secondary Offenses — Offenses against the morality of working for the good of all living beings",
+      "text": "Failing to use your supernormal powers to threaten someone or such when needed"
+    },
+    {
+      "id": "hgm_126",
+      "master": 126,
+      "section_number": 47,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Failing to support those whom it would be proper to support, with Dharma"
+    },
+    {
+      "id": "hgm_127",
+      "master": 127,
+      "section_number": 48,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Failing to support those whom it would be proper to support, with material things"
+    },
+    {
+      "id": "hgm_128",
+      "master": 128,
+      "section_number": 49,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Failure to let go of your anger about something someone else has done to hurt you"
+    },
+    {
+      "id": "hgm_129",
+      "master": 129,
+      "section_number": 50,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Discriminating between people, in the sense of liking some and disliking others"
+    },
+    {
+      "id": "hgm_130",
+      "master": 130,
+      "section_number": 51,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Failing to take yourself to a holy Lama"
+    },
+    {
+      "id": "hgm_131",
+      "master": 131,
+      "section_number": 52,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Giving up the practice of learning"
+    },
+    {
+      "id": "hgm_132",
+      "master": 132,
+      "section_number": 53,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Giving up the practice of contemplating upon what you have learned"
+    },
+    {
+      "id": "hgm_133",
+      "master": 133,
+      "section_number": 54,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Failing to have helping others in mind as you partake of food or clothing or any other things that you make use of"
+    },
+    {
+      "id": "hgm_134",
+      "master": 134,
+      "section_number": 55,
+      "parent_section": null,
+      "group": "III.C Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "text": "Engaging in any virtuous activity without having in mind the wish to reach enlightenment for the sake of all living beings"
+    },
+    {
+      "id": "hgm_135",
+      "master": 135,
+      "section_number": 56,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The black deed of intentionally deceiving your Lama, or those to whom we make offerings, or any such person, by lying to them"
+    },
+    {
+      "id": "hgm_136",
+      "master": 136,
+      "section_number": 57,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The white deed of never intentionally speaking a lie, even if only in jest, to any single living being there is"
+    },
+    {
+      "id": "hgm_137",
+      "master": 137,
+      "section_number": 58,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The black deed of causing another person to regret some virtuous deed they have done"
+    },
+    {
+      "id": "hgm_138",
+      "master": 138,
+      "section_number": 59,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The white deed of bringing a person that you are cultivating to strive for total enlightenment, rather than bringing them to the path of the lower way"
+    },
+    {
+      "id": "hgm_139",
+      "master": 139,
+      "section_number": 60,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The black deed of saying something unpleasant to a bodhisattva out of anger"
+    },
+    {
+      "id": "hgm_140",
+      "master": 140,
+      "section_number": 61,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The white deed of trying to conceive of every sentient being as the Teacher himself, and to see all beings and things as totally pure"
+    },
+    {
+      "id": "hgm_141",
+      "master": 141,
+      "section_number": 62,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The black deed of acting in a devious way with any living being, without any sense of personal responsibility for their enlightenment"
+    },
+    {
+      "id": "hgm_142",
+      "master": 142,
+      "section_number": 63,
+      "parent_section": null,
+      "group": "III.D The black and white deeds (antidotes)",
+      "text": "The white deed of maintaining an attitude of total honesty toward every living being, free of any kind of deception"
+    },
+    {
+      "id": "hgm_143",
+      "master": 143,
+      "section_number": 1,
+      "parent_section": null,
+      "group": "IV. LIFETIME LAYPERSONS VOWS",
+      "text": "Not killing a human or a human fetus"
+    },
+    {
+      "id": "hgm_144",
+      "master": 144,
+      "section_number": 2,
+      "parent_section": null,
+      "group": "IV. LIFETIME LAYPERSONS VOWS",
+      "text": "Not stealing anything of value"
+    },
+    {
+      "id": "hgm_145",
+      "master": 145,
+      "section_number": 3,
+      "parent_section": null,
+      "group": "IV. LIFETIME LAYPERSONS VOWS",
+      "text": "Not lying about your spiritual realizations"
+    },
+    {
+      "id": "hgm_146",
+      "master": 146,
+      "section_number": 4,
+      "parent_section": null,
+      "group": "IV. LIFETIME LAYPERSONS VOWS",
+      "text": "Not committing adultery"
+    },
+    {
+      "id": "hgm_147",
+      "master": 147,
+      "section_number": 5,
+      "parent_section": null,
+      "group": "IV. LIFETIME LAYPERSONS VOWS",
+      "text": "Not taking alcohol or intoxicants"
+    }
+  ]
+}

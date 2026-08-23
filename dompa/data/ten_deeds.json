@@ -5,7 +5,7 @@
   "set_acip": "mi dge ba bcu dang dge ba bcu",
   "count": 10,
   "gated": false,
-  "_authoring_note": "Every Tibetan string in this file was generated from its ACIP field by pyewts and verified to round-trip back to the same ACIP. No Tibetan here was typed by hand. Re-run tools/check_tibetan.py after any edit. Folios are null pending corpus pass. Records ship alignment=unverified; see CLAUDE.md.",
+  "_authoring_note": "Every Tibetan string in this file was generated from its ACIP field by pyewts and verified to round-trip back to the same ACIP. No Tibetan here was typed by hand. Re-run tools/check_tibetan.py after any edit. Folios are null pending corpus pass. Records ship alignment=unverified; see CLAUDE.md. HGM English terminology for the ten was corrected against the photographed booklet, section II, masters 13-22. The positive counterparts carry Adam's own handwritten wording from his copy, attributed to him rather than to HGM.",
   "groups": [
     {
       "id": "body",
@@ -97,13 +97,15 @@
       "gate": "body",
       "negative": {
         "names": {
-          "english": "killing",
+          "english": "Killing",
           "tibetan": "སྲོག་གཅོད་པ",
           "acip": "srog gcod pa",
           "pronunciation": "sok chöpa",
           "sanskrit": "prāṇātipāta",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 13,
+          "hgm_verified": true
         },
         "definition": "To take the life of another living being, from a human down to an insect, knowing it to be a living being and wishing it to die.",
         "illustration": "Swatting a mosquito in irritation.",
@@ -132,7 +134,9 @@
           "pronunciation": "sok kyobpa",
           "sanskrit": null,
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Protecting Life",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Deliberately abandoning killing, and beyond that actively protecting the lives of others.",
         "illustration": "Carrying the insect outside instead.",
@@ -176,7 +180,11 @@
       "reconciliation_required": true,
       "review_flags": [
         "RF-10"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 13"
     },
     {
       "index": 2,
@@ -184,13 +192,15 @@
       "gate": "body",
       "negative": {
         "names": {
-          "english": "stealing",
+          "english": "Stealing",
           "tibetan": "མ་བྱིན་པར་ལེན་པ",
           "acip": "ma byin par len pa",
           "pronunciation": "ma jinpar lenpa",
           "sanskrit": "adattādāna",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 14,
+          "hgm_verified": true
         },
         "definition": "To take what belongs to another and has not been given, by force, by stealth, or by deceit.",
         "illustration": "Keeping change handed back in error.",
@@ -219,7 +229,9 @@
           "pronunciation": "jinpa",
           "sanskrit": "dāna",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Honor the Property of Others",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning taking what is not given, and beyond that giving what is one's own.",
         "illustration": "Returning the change, and the separate act of giving something away.",
@@ -263,7 +275,11 @@
       "reconciliation_required": true,
       "review_flags": [
         "RF-10"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 14"
     },
     {
       "index": 3,
@@ -271,13 +287,15 @@
       "gate": "body",
       "negative": {
         "names": {
-          "english": "sexual misconduct",
+          "english": "Sexual misconduct",
           "tibetan": "ལོག་པར་གཡེམ་པ",
           "acip": "log par g.yem pa",
           "pronunciation": "lokpar yempa",
           "sanskrit": "kāmamithyācāra",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 15,
+          "hgm_verified": true
         },
         "definition": "Sexual activity with an inappropriate partner, or at an inappropriate time, place, or manner as the commentaries specify.",
         "illustration": "Sexual activity with the partner of another.",
@@ -306,7 +324,9 @@
           "pronunciation": "tsangpar chöpa",
           "sanskrit": "brahmacarya",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Sexual Purity",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning sexual misconduct; at the higher tiers, complete celibacy for the period held.",
         "illustration": "Fidelity within the bounds the vow one holds actually draws.",
@@ -352,7 +372,11 @@
       "review_flags": [
         "RF-10",
         "RF-11"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 15"
     },
     {
       "index": 4,
@@ -360,13 +384,15 @@
       "gate": "speech",
       "negative": {
         "names": {
-          "english": "lying",
+          "english": "Lying",
           "tibetan": "བརྫུན་དུ་སྨྲ་བ",
           "acip": "brdzun du smra ba",
           "pronunciation": "dzün du mawa",
           "sanskrit": "mṛṣāvāda",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 16,
+          "hgm_verified": true
         },
         "definition": "To convey to another what one holds to be untrue, intending that they believe it.",
         "illustration": "Reporting a result one did not achieve.",
@@ -395,7 +421,9 @@
           "pronunciation": "denpar mawa",
           "sanskrit": null,
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Being Totally Truthful All Day",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning false speech, and speaking what accords with how one holds the matter to be.",
         "illustration": "Correcting the record without being asked to.",
@@ -440,7 +468,11 @@
       "review_flags": [
         "RF-10",
         "RF-12"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 16"
     },
     {
       "index": 5,
@@ -448,13 +480,15 @@
       "gate": "speech",
       "negative": {
         "names": {
-          "english": "divisive speech",
+          "english": "Divisive talk",
           "tibetan": "ཕྲ་མ",
           "acip": "phra ma",
           "pronunciation": "trama",
           "sanskrit": "paiśunya",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 17,
+          "hgm_verified": true
         },
         "definition": "Speech intended to divide people who are in accord, or to keep divided those already estranged.",
         "illustration": "Repeating a remark to the one it was about, knowing what it will do.",
@@ -483,7 +517,9 @@
           "pronunciation": "tünpar mawa",
           "sanskrit": null,
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Speak to Bring Others Together",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning divisive speech, and beyond that speaking so as to bring the estranged back together.",
         "illustration": "Not carrying the remark, and separately, saying the thing that repairs it.",
@@ -524,7 +560,11 @@
       "reconciliation_required": true,
       "review_flags": [
         "RF-10"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 17"
     },
     {
       "index": 6,
@@ -532,13 +572,15 @@
       "gate": "speech",
       "negative": {
         "names": {
-          "english": "harsh speech",
+          "english": "Harsh words",
           "tibetan": "ཚིག་རྩུབ",
           "acip": "tshig rtsub",
           "pronunciation": "tsik tsup",
           "sanskrit": "pāruṣya",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 18,
+          "hgm_verified": true
         },
         "definition": "Speech meant to wound the one who hears it.",
         "illustration": "The accurate remark delivered to hurt.",
@@ -567,7 +609,9 @@
           "pronunciation": "nyenpar mawa",
           "sanskrit": null,
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Speak Gently to Others",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning harsh speech, and speaking in a way the hearer can receive.",
         "illustration": "Saying the same true and difficult thing in a way that can be heard.",
@@ -608,7 +652,11 @@
       "reconciliation_required": true,
       "review_flags": [
         "RF-10"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 18"
     },
     {
       "index": 7,
@@ -616,13 +664,15 @@
       "gate": "speech",
       "negative": {
         "names": {
-          "english": "idle talk",
+          "english": "Useless talk",
           "tibetan": "ངག་འཁྱལ",
           "acip": "ngag 'khyal",
           "pronunciation": "ngak khyal",
           "sanskrit": "saṃbhinnapralāpa",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 19,
+          "hgm_verified": true
         },
         "definition": "Speech with no purpose, spoken out of an afflicted state of mind.",
         "illustration": "Talk that fills an hour and leaves nothing.",
@@ -651,7 +701,9 @@
           "pronunciation": "dön dang denpar mawa",
           "sanskrit": null,
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Speak Meaningfully to Others",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning purposeless speech, and speaking to a purpose.",
         "illustration": "The same hour, spent saying something.",
@@ -693,7 +745,11 @@
       "review_flags": [
         "RF-10",
         "RF-11"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 19"
     },
     {
       "index": 8,
@@ -701,13 +757,15 @@
       "gate": "mind",
       "negative": {
         "names": {
-          "english": "coveting",
+          "english": "Craving",
           "tibetan": "བརྣབ་སེམས",
           "acip": "brnab sems",
           "pronunciation": "napsem",
           "sanskrit": "abhidhyā",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 20,
+          "hgm_verified": true
         },
         "definition": "To settle on the wish to make another's possessions or qualities one's own.",
         "illustration": "Turning over how what belongs to another could come to you.",
@@ -736,7 +794,9 @@
           "pronunciation": "chok she",
           "sanskrit": "saṃtuṣṭi",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Rejoice when you see others get something nice",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning covetousness, and beyond that taking pleasure in what others have.",
         "illustration": "Noticing the wish arise and not settling into it.",
@@ -777,7 +837,11 @@
       "reconciliation_required": true,
       "review_flags": [
         "RF-10"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 20"
     },
     {
       "index": 9,
@@ -785,13 +849,15 @@
       "gate": "mind",
       "negative": {
         "names": {
-          "english": "ill will",
+          "english": "Ill-will",
           "tibetan": "གནོད་སེམས",
           "acip": "gnod sems",
           "pronunciation": "nösem",
           "sanskrit": "vyāpāda",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 21,
+          "hgm_verified": true
         },
         "definition": "To settle on the wish that harm come to another.",
         "illustration": "Deciding, inwardly, that someone should suffer for what they did.",
@@ -820,7 +886,9 @@
           "pronunciation": "champa",
           "sanskrit": "maitrī",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Compassion for the misfortune of others",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning ill will, and beyond that wishing others well.",
         "illustration": "Noticing the wish for their harm and declining to settle into it.",
@@ -861,7 +929,11 @@
       "reconciliation_required": true,
       "review_flags": [
         "RF-10"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 21"
     },
     {
       "index": 10,
@@ -869,13 +941,15 @@
       "gate": "mind",
       "negative": {
         "names": {
-          "english": "wrong view",
+          "english": "Wrong views",
           "tibetan": "ལོག་ལྟ",
           "acip": "log lta",
           "pronunciation": "lokta",
           "sanskrit": "mithyādṛṣṭi",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "hgm_master": 22,
+          "hgm_verified": true
         },
         "definition": "To settle on the denial of something that exists — actions and their consequences, past and future lives, the Three Jewels.",
         "illustration": "Concluding, and settling in the conclusion, that actions carry no consequence.",
@@ -904,7 +978,9 @@
           "pronunciation": "yang dakpé tawa",
           "sanskrit": "samyagdṛṣṭi",
           "hgm_locked": true,
-          "deviation": null
+          "deviation": null,
+          "english_hgm_booklet": "Maintain Correct World View",
+          "english_hgm_booklet_source": "Adam's handwritten annotation in his own copy of the booklet, not printed HGM text. Recorded as his, and it is the phrasing the app should use — but it is not a citation."
         },
         "definition": "Abandoning wrong view, and holding what accords with how things are.",
         "illustration": "Doubt held open rather than closed into a denial.",
@@ -945,7 +1021,11 @@
       "reconciliation_required": true,
       "review_flags": [
         "RF-10"
-      ]
+      ],
+      "verified_fields": [
+        "negative.names.english"
+      ],
+      "hgm_ref": "master 22"
     }
   ]
 }

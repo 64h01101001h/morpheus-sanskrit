@@ -1,0 +1,200 @@
+{
+  "set_id": "hgm_source",
+  "set_name_english": "HGM — the source edition, its citation system, and what has been read",
+  "gated": false,
+  "_authoring_note": "Resolves open decision D5. Transcribed from photographs of the physical booklet supplied by Adam, who uses it daily to track his vows. All 147 master-numbered vows are now captured verbatim in data/vow_index.json with no gaps and no duplicates. Pages not photographed are listed below and stay listed until someone sees them.",
+  "edition": {
+    "title": "THE VOWS",
+    "subtitle": "adapted from \"The Book\"",
+    "authors": [
+      "Geshe Michael Roach",
+      "Lobsang Chunzin"
+    ],
+    "original_date": "1999-08-09",
+    "version": "Version 10",
+    "version_date": "2007-11-24",
+    "vow_count": 147,
+    "cover_note": "147 Vows w/Root & Secondary Bodhisattva Vows in bold",
+    "appendices": [
+      "Concentric Circle Theory",
+      "Yamas & Niyamas",
+      "The Six Preliminaries",
+      "The Source of all My Good"
+    ],
+    "verified_from": "photographs of the physical booklet, supplied by Adam",
+    "folio_system": null
+  },
+  "citation_system": {
+    "kind": "master_vow_number",
+    "range": [
+      1,
+      147
+    ],
+    "description": "The booklet carries two numbering columns. The red column is a master sequence running 1 to 147 across the whole corpus; the black column restarts within each section. Cite the master number. It is stable, unique, and printed beside every entry — which means the corpus does not need folio numbers at all, and the folio fields can stay null without blocking the HGM lock.",
+    "compound_entries": "Where a vow is compound, the booklet prints the whole vow in bold with its section number and no master number, then decomposes it into separate master-numbered rows. Bodhisattva root 8 is printed in bold, then split into masters 39 to 43 — killing your father, your mother, an enemy destroyer, creating a schism, drawing blood from a Buddha. This decomposition is why the count reaches 147, and it is what makes each line individually trackable. The app should track the master rows and group them under the bold parent.",
+    "bold_convention": "Bold marks the root and secondary bodhisattva vows, per the cover."
+  },
+  "sections_observed": [
+    {
+      "section": "I",
+      "title": "THE REFUGE COMMITMENTS",
+      "master_range": [
+        1,
+        12
+      ],
+      "complete": true
+    },
+    {
+      "section": "II",
+      "title": "THE VOWS OF FREEDOM",
+      "master_range": [
+        13,
+        22
+      ],
+      "complete": true,
+      "note": "Three of body, four of speech, three of mind. The ten deeds."
+    },
+    {
+      "section": "III.A",
+      "title": "THE VOWS OF THE BODHISATTVA — Root Downfalls",
+      "master_range": [
+        23,
+        57
+      ],
+      "complete": true,
+      "note": "18 root vows, decomposed into 35 master-numbered rows. Master 53 is printed with the note 'subsumed by #1' and carries no section number."
+    },
+    {
+      "section": "III.B",
+      "title": "Secondary Offenses",
+      "master_range": [
+        58,
+        125
+      ],
+      "complete": true,
+      "note": "Organised by the six perfections, then by the morality of working for the good of all living beings."
+    },
+    {
+      "section": "III.C",
+      "title": "Secondary offenses against the precepts of the prayer for the wish for enlightenment",
+      "master_range": [
+        126,
+        134
+      ],
+      "complete": true
+    },
+    {
+      "section": "III.D",
+      "title": "The black and white deeds (antidotes)",
+      "master_range": [
+        135,
+        142
+      ],
+      "complete": true,
+      "note": "Alternating black deed / white deed pairs."
+    },
+    {
+      "section": "IV",
+      "title": "LIFETIME LAYPERSONS VOWS",
+      "master_range": [
+        143,
+        147
+      ],
+      "complete": true
+    },
+    {
+      "section": "appendix",
+      "title": "Concentric Circle Theory",
+      "page": [
+        15,
+        16
+      ],
+      "complete": true
+    },
+    {
+      "section": "appendix",
+      "title": "Eight Limbs of Ashtanga Yoga (Yamas & Niyamas)",
+      "page": 18,
+      "complete": true
+    },
+    {
+      "section": "appendix",
+      "title": "The Six Preliminaries",
+      "page": 19,
+      "complete": true
+    },
+    {
+      "section": "appendix",
+      "title": "The Seven Ingredients (fifth preliminary) and the sixth preliminary",
+      "page": 20,
+      "complete": true
+    }
+  ],
+  "not_yet_read": [
+    "Page 17 — falls between the Concentric Circle Theory (15-16) and the Eight Limbs (18). Contents unknown.",
+    "'The Source of all My Good' — listed on the cover as an appendix, not among the pages photographed.",
+    "Page 1 — presumed contents or title page.",
+    "The remainder of the Six Preliminaries beyond the sixth, if any."
+  ],
+  "review_flags": [
+    {
+      "id": "RF-50",
+      "question": "Does section I, masters 1 to 12, contain the one-day vow, and if so how are the eight branches numbered within it?",
+      "applies_to": [
+        "hgm_source#not_yet_read"
+      ],
+      "candidate_readings": [],
+      "status": "resolved",
+      "resolution": "Section I is THE REFUGE COMMITMENTS, masters 1 to 12 — not the one-day vow. The booklet contains no separate one-day vow section. The corpus file data/one_day_eight_branches.json therefore has no counterpart in this source and its records stay unverified against HGM until a source for them is identified.",
+      "blocks_render": false
+    },
+    {
+      "id": "RF-51",
+      "question": "This booklet presents the ten deeds as THE VOWS OF FREEDOM. The corpus currently treats them as an ungated pre-vow tier that requires no vow at all. Are these the same thing under two framings, or has the corpus mis-tiered them?",
+      "applies_to": [
+        "hgm_source#sections_observed",
+        "ten_deeds#tier"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "Same content, two framings. The ten deeds can be observed by anyone; taking them as vows of freedom is what the tier ladder calls the lay tiers.",
+          "attributed_to": null,
+          "note": "Most likely, and it preserves rule 7. But it is an inference and the framing difference is real, so it is flagged rather than assumed."
+        },
+        {
+          "reading": "The corpus has mis-tiered them and the ten belong under the freedom vows proper.",
+          "attributed_to": null,
+          "note": "If so, rule 7's ungated ground floor needs rethinking."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": false
+    },
+    {
+      "id": "RF-52",
+      "question": "The booklet has no one-day vow section. Where do the eight branches in data/one_day_eight_branches.json come from, and which HGM material governs them?",
+      "applies_to": [
+        "one_day_eight_branches"
+      ],
+      "candidate_readings": [
+        {
+          "reading": "They are governed by a different HGM text not in this booklet.",
+          "attributed_to": null,
+          "note": "Likely — this booklet is a tracking aid, not the whole corpus. But it means those eight records cannot be reconciled from what has been photographed, and they must stay unverified."
+        }
+      ],
+      "status": "open",
+      "resolution": null,
+      "blocks_render": false
+    }
+  ],
+  "courses": [],
+  "coverage": {
+    "masters_expected": 147,
+    "masters_captured": 147,
+    "missing": [],
+    "duplicates": [],
+    "verified_by": "tools/validate.mjs checks the sequence on every build"
+  }
+}
